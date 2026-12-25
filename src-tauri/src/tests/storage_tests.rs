@@ -42,6 +42,7 @@ fn atomic_save_backup_recovery_and_migration() {
     let outcome = storage.load();
     assert_eq!(outcome.data.schema_version, SCHEMA_VERSION);
     assert_eq!(outcome.data.settings.month_start_day, 1);
+    assert_eq!(outcome.data.settings.week_start, WeekStart::Monday);
     assert_eq!(outcome.data.settings.theme, ThemeMode::Light);
     assert_eq!(outcome.data.settings.privacy_mode, PrivacyMode::Hidden);
     assert_eq!(outcome.data.settings.last_backup_at, None);
@@ -57,6 +58,7 @@ fn settings_and_fresh_data() {
             theme: Some(ThemeMode::Dark),
             privacy_mode: Some(PrivacyMode::Visible),
             month_start_day: Some(25),
+            week_start: Some(WeekStart::Sunday),
             last_wallet_id: None,
             onboarded: None,
         },
@@ -65,6 +67,7 @@ fn settings_and_fresh_data() {
     assert_eq!(updated.nickname, "Rani");
     assert_eq!(updated.theme, ThemeMode::Dark);
     assert_eq!(updated.month_start_day, 25);
+    assert_eq!(updated.week_start, WeekStart::Sunday);
 
     let invalid_day = ledger::update_settings(&mut data, &SettingsPatch { month_start_day: Some(29), ..Default::default() });
     assert_eq!(invalid_day.unwrap_err().code(), "INVALID_MONTH_START");
@@ -86,7 +89,7 @@ fn settings_and_fresh_data() {
     storage.save(&fresh, now).unwrap();
     let snapshot = widget::get_widget_snapshot(&fresh, &storage.widget_file, now).unwrap();
     assert_eq!(snapshot.balance, None);
-    assert_eq!(snapshot.balance_text, "Rp ••••••••");
+    assert_eq!(snapshot.balance_text, "Rp ••••••");
     assert!(!snapshot.contains_sensitive_amounts);
     let widget_raw = fs::read_to_string(&storage.widget_file).unwrap();
     assert!(!widget_raw.contains("1.485.000"));

@@ -37,6 +37,9 @@ pub fn update_settings(data: &mut SakkuData, patch: &SettingsPatch) -> SakkuResu
         }
         next.month_start_day = day;
     }
+    if let Some(week_start) = patch.week_start {
+        next.week_start = week_start;
+    }
     if let Some(last) = &patch.last_wallet_id {
         let exists = data
             .wallets

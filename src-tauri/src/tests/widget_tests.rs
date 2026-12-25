@@ -11,7 +11,7 @@ fn widget_snapshot_hidden_visible_and_day_change() {
     let hidden = widget::get_widget_snapshot(&data, &path, now).unwrap();
     assert_eq!(hidden.nickname, "Farhan");
     assert_eq!(hidden.theme, data.settings.theme);
-    assert_eq!(hidden.balance_text, "Rp ••••••••");
+    assert_eq!(hidden.balance_text, "Rp ••••••");
     assert_eq!(hidden.today_expense_text, "Rp ••••••");
     assert!(!hidden.contains_sensitive_amounts);
     // Saat Tersembunyi, nominal asli tidak boleh ditulis ke snapshot.
@@ -50,7 +50,7 @@ fn widget_snapshot_hidden_visible_and_day_change() {
     assert!(!hidden_again.contains_sensitive_amounts);
     assert_eq!(hidden_again.balance, None);
     assert_eq!(hidden_again.today_expense, None);
-    assert_eq!(hidden_again.balance_text, "Rp ••••••••");
+    assert_eq!(hidden_again.balance_text, "Rp ••••••");
     let raw_again = fs::read_to_string(&path).unwrap();
     assert!(!raw_again.contains("1.485.000"));
     assert!(!raw_again.contains("1485000"));
@@ -66,7 +66,7 @@ fn widget_display_uses_widget_privacy_independent_of_app_privacy() {
     let hidden: serde_json::Value = serde_json::from_str(&hidden_raw).unwrap();
     assert_eq!(hidden["theme"], "Light");
     assert_eq!(hidden["hidden"], true);
-    assert_eq!(hidden["balance_text"], "Rp ••••••••");
+    assert_eq!(hidden["balance_text"], "Rp ••••••");
     assert_eq!(hidden["negative"], false);
     assert!(!hidden_raw.contains("1.485.000"));
     assert!(!hidden_raw.contains("1485000"));

@@ -32,6 +32,7 @@ pub fn run() {
             commands::delete_transaction,
             commands::restore_transaction,
             commands::query_history,
+            commands::get_recap,
             commands::create_category,
             commands::update_category,
             commands::get_category_deletion_info,
@@ -51,6 +52,7 @@ pub fn run() {
             commands::export_transactions_csv,
             commands::delete_all_data,
             commands::get_recovery_warning,
+            commands::get_storage_info,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Sakku");

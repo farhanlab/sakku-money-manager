@@ -315,6 +315,13 @@ fn history_grouping_and_filters() {
     let search = ledger::query_history(&data, &HistoryFilter { search: Some("  KOPI ".into()), ..Default::default() }).unwrap();
     assert_eq!(search.total_count, 1);
     assert_eq!(search.groups[0].transactions[0].transaction.note.as_deref(), Some("Es kopi susu"));
+    let by_category = ledger::query_history(&data, &HistoryFilter { search: Some("makan".into()), ..Default::default() }).unwrap();
+    assert_eq!(by_category.total_count, 1);
+    let by_wallet = ledger::query_history(&data, &HistoryFilter { search: Some("gopay".into()), ..Default::default() }).unwrap();
+    assert_eq!(by_wallet.total_count, 2);
+    let by_amount = ledger::query_history(&data, &HistoryFilter { search: Some("25.000".into()), ..Default::default() }).unwrap();
+    assert_eq!(by_amount.total_count, 1);
+    assert_eq!(by_amount.groups[0].transactions[0].transaction.amount, 25_000);
     let range = ledger::query_history(&data, &HistoryFilter { date_from: Some("2026-12-24".into()), date_to: Some("2026-12-24".into()), ..Default::default() }).unwrap();
     assert_eq!(range.total_count, 4);
     let invalid = ledger::query_history(&data, &HistoryFilter { date_from: Some("2026-12-25".into()), date_to: Some("2026-12-01".into()), ..Default::default() });

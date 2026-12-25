@@ -145,6 +145,22 @@ pub fn query_history(state: State<'_, AppState>, filter: HistoryFilter) -> Sakku
 }
 
 #[tauri::command(rename_all = "snake_case")]
+pub fn get_recap(
+    state: State<'_, AppState>,
+    mode: String,
+    period: String,
+    start_ts: i64,
+    end_ts: i64,
+) -> SakkuResult<RecapResult> {
+    let mode = RecapMode::parse(&mode)
+        .ok_or_else(|| SakkuError::api("INVALID_MODE", "Mode rekap tidak dikenal."))?;
+    let period = RecapPeriod::parse(&period)
+        .ok_or_else(|| SakkuError::api("INVALID_PERIOD", "Periode rekap tidak dikenal."))?;
+    let data = state.lock()?;
+    ledger::build_recap(&data, mode, period, start_ts, end_ts)
+}
+
+#[tauri::command(rename_all = "snake_case")]
 pub fn create_category(state: State<'_, AppState>, input: CategoryInput) -> SakkuResult<Category> {
     let mut data = state.lock()?;
     let now = Local::now();
@@ -303,5 +319,16 @@ pub fn delete_all_data(state: State<'_, AppState>) -> SakkuResult<()> {
 #[tauri::command(rename_all = "snake_case")]
 pub fn get_recovery_warning(state: State<'_, AppState>) -> Option<String> {
     state.recovery_warning.clone()
+}
+
+#[tauri::command(rename_all = "snake_case")]
+pub fn get_storage_info(state: State<'_, AppState>) -> SakkuResult<StorageInfo> {
+    let size_of = |path: &std::path::Path| -> u64 {
+        std::fs::metadata(path).map(|meta| meta.len()).unwrap_or(0)
+    };
+    Ok(StorageInfo {
+        data_bytes: size_of(&state.storage.data_file),
+        backup_bytes: size_of(&state.storage.backup_file),
+    })
 }
 

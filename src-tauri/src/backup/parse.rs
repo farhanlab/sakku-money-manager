@@ -261,6 +261,12 @@ pub fn parse_backup_state(json_text: &str) -> SakkuResult<SakkuData> {
     if !(1..=28).contains(&month_start) {
         return Err(invalid_content());
     }
+    let week_start = match s.get("week_start") {
+        None | Some(serde_json::Value::Null) => WeekStart::Monday,
+        Some(serde_json::Value::String(value)) if value == "monday" => WeekStart::Monday,
+        Some(serde_json::Value::String(value)) if value == "sunday" => WeekStart::Sunday,
+        _ => return Err(invalid_content()),
+    };
     let last_raw = read_optional_str(s, "last_wallet_id")?;
     let last_wallet_id = last_raw.and_then(|id| {
         wallets
@@ -284,6 +290,7 @@ pub fn parse_backup_state(json_text: &str) -> SakkuResult<SakkuData> {
             theme,
             privacy_mode,
             month_start_day: month_start as u8,
+            week_start,
             last_wallet_id,
             last_backup_at,
             onboarded,

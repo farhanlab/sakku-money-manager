@@ -25,13 +25,9 @@ pub fn format_rupiah(amount: i64) -> String {
     }
 }
 
-pub fn format_money(amount: i64, privacy: PrivacyMode, compact: bool) -> String {
+pub fn format_money(amount: i64, privacy: PrivacyMode) -> String {
     if privacy == PrivacyMode::Hidden {
-        if compact {
-            "Rp ••••••".to_string()
-        } else {
-            "Rp ••••••••".to_string()
-        }
+        "Rp ••••••".to_string()
     } else {
         format_rupiah(amount)
     }
@@ -61,9 +57,9 @@ pub fn build_widget_snapshot(data: &SakkuData, now: DateTime<Local>) -> SakkuRes
         nickname: data.settings.nickname.trim().to_string(),
         // Saat Tersembunyi, nominal asli tidak boleh ada sama sekali di snapshot.
         balance: visible.then_some(summary.total_balance),
-        balance_text: format_money(summary.total_balance, privacy, false),
+        balance_text: format_money(summary.total_balance, privacy),
         today_expense: visible.then_some(summary.today_expense),
-        today_expense_text: format_money(summary.today_expense, privacy, true),
+        today_expense_text: format_money(summary.today_expense, privacy),
         wallets,
         last_wallet_id,
         contains_sensitive_amounts: visible,
@@ -89,7 +85,7 @@ pub fn widget_display_json(data: &SakkuData, hidden: bool) -> SakkuResult<String
     let value = serde_json::json!({
         "theme": theme_label(data.settings.theme),
         "hidden": hidden,
-        "balance_text": if hidden { "Rp ••••••••".to_string() } else { format_rupiah(balance) },
+        "balance_text": if hidden { "Rp ••••••".to_string() } else { format_rupiah(balance) },
         "negative": !hidden && balance < 0,
     });
     serde_json::to_string(&value).map_err(|e| SakkuError::Storage(e.to_string()))

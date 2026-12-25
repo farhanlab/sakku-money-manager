@@ -1,61 +1,6 @@
-use serde::{Deserialize, Serialize, Serializer};
-use thiserror::Error;
+use serde::{Deserialize, Serialize};
 
-pub const SCHEMA_VERSION: u32 = 1;
-pub const MAX_TRANSACTION_AMOUNT: i64 = 999_999_999_999;
-pub const MAX_NOTE_LENGTH: usize = 200;
-pub const MAX_NAME_LENGTH: usize = 30;
-pub const MAX_NICKNAME_LENGTH: usize = 40;
-pub const VALID_COLORS: [&str; 5] = ["primary", "income", "expense", "transfer", "secondary"];
-
-#[derive(Debug, Error)]
-pub enum SakkuError {
-    #[error("{message}")]
-    Api { code: &'static str, message: String },
-    #[error("Gagal mengakses penyimpanan: {0}")]
-    Storage(String),
-}
-
-impl SakkuError {
-    pub fn api(code: &'static str, message: impl Into<String>) -> Self {
-        Self::Api {
-            code,
-            message: message.into(),
-        }
-    }
-
-    pub fn code(&self) -> &'static str {
-        match self {
-            Self::Api { code, .. } => code,
-            Self::Storage(_) => "STORAGE_ERROR",
-        }
-    }
-}
-
-impl Serialize for SakkuError {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        use serde::ser::SerializeStruct;
-        let mut state = serializer.serialize_struct("SakkuError", 2)?;
-        state.serialize_field("code", self.code())?;
-        state.serialize_field("message", &self.to_string())?;
-        state.end()
-    }
-}
-
-pub type SakkuResult<T> = Result<T, SakkuError>;
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum PrivacyMode {
-    Visible,
-    Hidden,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub enum ThemeMode {
-    Light,
-    Dark,
-    System,
-}
+use super::settings::Settings;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CategoryKind {
@@ -112,34 +57,6 @@ pub struct Transaction {
     pub occurred_at: String,
     pub created_at: String,
     pub updated_at: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Settings {
-    pub nickname: String,
-    pub theme: ThemeMode,
-    pub privacy_mode: PrivacyMode,
-    pub month_start_day: u8,
-    #[serde(default)]
-    pub last_wallet_id: Option<String>,
-    #[serde(default)]
-    pub last_backup_at: Option<String>,
-    pub onboarded: bool,
-}
-
-impl Default for Settings {
-    fn default() -> Self {
-        Self {
-            nickname: String::new(),
-            theme: ThemeMode::Light,
-            privacy_mode: PrivacyMode::Hidden,
-            month_start_day: 1,
-            last_wallet_id: None,
-            last_backup_at: None,
-            onboarded: false,
-        }
-    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -276,36 +193,6 @@ pub struct AdjustmentResult {
     pub difference: i64,
 }
 
-#[derive(Debug, Clone, Default, Deserialize)]
-pub struct HistoryFilter {
-    #[serde(default)]
-    pub kind: Option<TransactionKind>,
-    #[serde(default)]
-    pub wallet_id: Option<String>,
-    #[serde(default)]
-    pub category_id: Option<String>,
-    #[serde(default)]
-    pub date_from: Option<String>,
-    #[serde(default)]
-    pub date_to: Option<String>,
-    #[serde(default)]
-    pub search: Option<String>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct HistoryDayGroup {
-    pub date: String,
-    pub total_income: i64,
-    pub total_expense: i64,
-    pub transactions: Vec<TransactionView>,
-}
-
-#[derive(Debug, Clone, Serialize)]
-pub struct HistoryResult {
-    pub groups: Vec<HistoryDayGroup>,
-    pub total_count: usize,
-}
-
 #[derive(Debug, Clone, Deserialize)]
 pub struct CategoryInput {
     pub name: String,
@@ -336,20 +223,10 @@ pub struct DeleteCategoryResult {
     pub archived: bool,
 }
 
-#[derive(Debug, Clone, Default, Deserialize)]
-pub struct SettingsPatch {
-    #[serde(default)]
-    pub nickname: Option<String>,
-    #[serde(default)]
-    pub theme: Option<ThemeMode>,
-    #[serde(default)]
-    pub privacy_mode: Option<PrivacyMode>,
-    #[serde(default)]
-    pub month_start_day: Option<u8>,
-    #[serde(default)]
-    pub last_wallet_id: Option<String>,
-    #[serde(default)]
-    pub onboarded: Option<bool>,
+#[derive(Debug, Clone, Serialize, PartialEq, Eq)]
+pub struct StorageInfo {
+    pub data_bytes: u64,
+    pub backup_bytes: u64,
 }
 
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
@@ -361,32 +238,3 @@ pub struct BackupPreview {
     pub category_count: usize,
     pub transaction_count: usize,
 }
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct WidgetWallet {
-    pub id: String,
-    pub name: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub struct WidgetSnapshot {
-    pub date_key: String,
-    pub privacy_mode: PrivacyMode,
-    pub theme: ThemeMode,
-    pub nickname: String,
-    /// Nominal mentah hanya ditulis saat mode aplikasi Terbuka; null saat Tersembunyi.
-    pub balance: Option<i64>,
-    pub balance_text: String,
-    pub today_expense: Option<i64>,
-    pub today_expense_text: String,
-    pub wallets: Vec<WidgetWallet>,
-    pub last_wallet_id: Option<String>,
-    pub contains_sensitive_amounts: bool,
-    pub updated_at: String,
-}
-
-pub fn checked_add(a: i64, b: i64) -> SakkuResult<i64> {
-    a.checked_add(b)
-        .ok_or_else(|| SakkuError::api("OVERFLOW", "Nominal di luar batas aman."))
-}
-

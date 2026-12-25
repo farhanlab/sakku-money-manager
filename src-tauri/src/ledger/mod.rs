@@ -38,12 +38,14 @@ pub fn is_valid_color(color: &str) -> bool {
 
 mod balance;
 mod categories;
+mod recap;
 mod settings;
 mod transactions;
 mod wallets;
 
 pub use balance::*;
 pub use categories::*;
+pub use recap::*;
 pub use settings::*;
 pub use transactions::*;
 pub use wallets::*;

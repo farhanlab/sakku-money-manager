@@ -13,23 +13,30 @@ fn backup_roundtrip_validation_and_csv() {
     let mut modified: serde_json::Value = serde_json::from_str(&json).unwrap();
     modified["settings"]["nickname"] = serde_json::json!("Rani");
     modified["settings"]["privacy_mode"] = serde_json::json!("Visible");
+    modified["settings"]["week_start"] = serde_json::json!("sunday");
     modified["settings"]["last_backup_at"] = serde_json::json!("2026-12-24T10:00:00.000Z");
     let restored = backup::parse_backup_state(&modified.to_string()).unwrap();
     assert_eq!(restored.settings.nickname, "Rani");
     assert_eq!(restored.settings.privacy_mode, PrivacyMode::Visible);
+    assert_eq!(restored.settings.week_start, WeekStart::Sunday);
     assert_eq!(
         restored.settings.last_backup_at.as_deref(),
         Some("2026-12-24T10:00:00.000Z")
     );
 
-    // Cadangan lama tanpa last_backup_at tetap diterima.
+    // Cadangan lama tanpa last_backup_at / week_start tetap diterima.
     let mut without_backup_time = modified.clone();
     without_backup_time["settings"]
         .as_object_mut()
         .unwrap()
         .remove("last_backup_at");
+    without_backup_time["settings"]
+        .as_object_mut()
+        .unwrap()
+        .remove("week_start");
     let legacy_restored = backup::parse_backup_state(&without_backup_time.to_string()).unwrap();
     assert_eq!(legacy_restored.settings.last_backup_at, None);
+    assert_eq!(legacy_restored.settings.week_start, WeekStart::Monday);
 
     assert_eq!(backup::parse_backup_state("bukan json").unwrap_err().code(), "BACKUP_INVALID_JSON");
     assert_eq!(backup::parse_backup_state("{}").unwrap_err().code(), "BACKUP_NOT_SAKKU");
