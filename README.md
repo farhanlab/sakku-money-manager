@@ -14,6 +14,7 @@ Catatan keuangan pribadi 100% offline untuk HP: semua data tersimpan di perangka
 
 ## Daftar isi
 
+- [Pratinjau](#pratinjau)
 - [Fitur inti](#fitur-inti)
 - [Tech stack](#tech-stack)
 - [Struktur folder](#struktur-folder)
@@ -24,6 +25,28 @@ Catatan keuangan pribadi 100% offline untuk HP: semua data tersimpan di perangka
 - [Tes](#tes)
 - [Dokumentasi terkait](#dokumentasi-terkait)
 - [Lisensi](#lisensi)
+
+## Pratinjau
+
+### Tampilan aplikasi
+
+Tampilan final Neo Brutalism solid flat dengan data contoh mode mock, tema terang dan gelap.
+
+| Beranda | Riwayat | Catat Transaksi |
+| :---: | :---: | :---: |
+| [![Beranda](docs/preview/beranda.png)](docs/preview/beranda.png) | [![Riwayat](docs/preview/riwayat.png)](docs/preview/riwayat.png) | [![Catat Transaksi](docs/preview/catat-transaksi.png)](docs/preview/catat-transaksi.png) |
+| Saldo, dompet, ringkasan bulan ini | Pencarian, filter, riwayat per hari | Bottom sheet Pengeluaran, Pemasukan, Transfer |
+
+| Dompet | Atur | Mode Gelap |
+| :---: | :---: | :---: |
+| [![Dompet](docs/preview/dompet.png)](docs/preview/dompet.png) | [![Atur](docs/preview/atur.png)](docs/preview/atur.png) | [![Mode Gelap](docs/preview/beranda-gelap.png)](docs/preview/beranda-gelap.png) |
+| Kelola dompet dan saldo awal | Preferensi, kategori, Data & Cadangan | Tema gelap dengan aksen yang sama |
+
+### Widget Android 4×2
+
+[![Widget Android 4x2 wide — Light dan Dark Mode](docs/preview/widget-showcase.png)](docs/preview/widget-showcase.png)
+
+Widget 4×2 wide ultra-minimal: kartu kuning **Total Saldo**, tombol **- Pengeluaran** / **+ Pemasukan**, privasi widget tersembunyi yang terpisah dari aplikasi, dan tema mengikuti pengaturan.
 
 ## Fitur inti
 
@@ -71,6 +94,7 @@ src-tauri/
                             WidgetPrivacy.kt, WidgetMetrics.kt, render/*
     res/                    layout, font, values/dimens.xml, xml/appwidget info, mipmap
 docs/sakku-PRD.md           PRD fitur & skema
+docs/preview/               screenshot UI & widget final untuk README
 design/DESIGN.md            token visual + status referensi desain
 design/                     aset referensi visual (lihat status di DESIGN.md)
 public/                     ikon & manifest web
@@ -175,4 +199,4 @@ Di Windows dengan toolchain GNU, `.cargo/config.toml` menambahkan `-Wl,--exclude
 
 ## Lisensi
 
-Proyek ini dilisensikan di bawah [MIT License](LICENSE) © 2026 Muhammad Farhan Nurkhaeri.
+Proyek ini dilisensikan di bawah [MIT License](LICENSE).
