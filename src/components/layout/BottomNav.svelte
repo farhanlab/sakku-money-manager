@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { NavRoute } from '../../lib/routes';
+  import type { IconName } from '../../lib/icons';
   import Icon from '../ui/Icon.svelte';
 
   let {
@@ -10,11 +11,13 @@
     onplus: () => void;
   } = $props();
 
-  const items: { route: NavRoute; label: string }[] = [
-    { route: 'beranda', label: 'Beranda' },
-    { route: 'riwayat', label: 'Riwayat' },
-    { route: 'dompet', label: 'Dompet' },
-    { route: 'atur', label: 'Atur' },
+  const leftItems: { route: NavRoute; label: string; icon: IconName }[] = [
+    { route: 'beranda', label: 'Beranda', icon: 'home' },
+    { route: 'dompet', label: 'Dompet', icon: 'wallet' },
+  ];
+  const rightItems: { route: NavRoute; label: string; icon: IconName }[] = [
+    { route: 'rekap', label: 'Rekap', icon: 'pie' },
+    { route: 'lainnya', label: 'Lainnya', icon: 'more' },
   ];
 
   const linkBase =
@@ -23,49 +26,30 @@
 
 <nav
   aria-label="Navigasi utama"
-  class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-[390px] bg-surface border-t-3 border-outline px-lg pt-sm pb-nav-bar flex items-center justify-around"
+  class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-[390px] bg-surface border-t-3 border-outline px-sm pt-sm pb-nav-bar flex items-center justify-around"
 >
-  <a
-    href="#beranda"
-    class="{linkBase} {active === 'beranda' ? '' : 'hover:bg-container'}"
-    aria-current={active === 'beranda' ? 'page' : undefined}
-  >
-    <span
-      class={active === 'beranda'
-        ? 'bg-primary text-on-primary border-2 border-outline rounded-chip px-md py-xs inline-flex items-center'
-        : 'px-md py-xs inline-flex items-center text-on-surface'}
+  {#each leftItems as item (item.route)}
+    <a
+      href="#{item.route}"
+      class="{linkBase} {active === item.route ? '' : 'hover:bg-container'}"
+      aria-current={active === item.route ? 'page' : undefined}
     >
-      <Icon name="home" size={active === 'beranda' ? 18 : 20} />
-    </span>
-    <span
-      class="font-body text-label-sm {active === 'beranda'
-        ? 'font-bold text-on-surface'
-        : 'font-semibold text-muted'}"
-    >
-      Beranda
-    </span>
-  </a>
-
-  <a
-    href="#riwayat"
-    class="{linkBase} {active === 'riwayat' ? '' : 'hover:bg-container'}"
-    aria-current={active === 'riwayat' ? 'page' : undefined}
-  >
-    <span
-      class={active === 'riwayat'
-        ? 'bg-primary text-on-primary border-2 border-outline rounded-chip px-md py-xs inline-flex items-center'
-        : 'px-md py-xs inline-flex items-center text-on-surface'}
-    >
-      <Icon name="list" size={active === 'riwayat' ? 18 : 20} />
-    </span>
-    <span
-      class="font-body text-label-sm {active === 'riwayat'
-        ? 'font-bold text-on-surface'
-        : 'font-semibold text-muted'}"
-    >
-      Riwayat
-    </span>
-  </a>
+      <span
+        class={active === item.route
+          ? 'bg-primary text-on-primary border-2 border-outline rounded-chip px-md py-xs inline-flex items-center'
+          : 'px-md py-xs inline-flex items-center text-on-surface'}
+      >
+        <Icon name={item.icon} size={active === item.route ? 18 : 20} />
+      </span>
+      <span
+        class="font-body text-label-sm {active === item.route
+          ? 'font-bold text-on-surface'
+          : 'font-semibold text-muted'}"
+      >
+        {item.label}
+      </span>
+    </a>
+  {/each}
 
   <button
     type="button"
@@ -76,45 +60,26 @@
     <Icon name="plus" size={26} strokeWidth={3} />
   </button>
 
-  <a
-    href="#dompet"
-    class="{linkBase} {active === 'dompet' ? '' : 'hover:bg-container'}"
-    aria-current={active === 'dompet' ? 'page' : undefined}
-  >
-    <span
-      class={active === 'dompet'
-        ? 'bg-primary text-on-primary border-2 border-outline rounded-chip px-md py-xs inline-flex items-center'
-        : 'px-md py-xs inline-flex items-center text-on-surface'}
+  {#each rightItems as item (item.route)}
+    <a
+      href="#{item.route}"
+      class="{linkBase} {active === item.route ? '' : 'hover:bg-container'}"
+      aria-current={active === item.route ? 'page' : undefined}
     >
-      <Icon name="wallet" size={active === 'dompet' ? 18 : 20} />
-    </span>
-    <span
-      class="font-body text-label-sm {active === 'dompet'
-        ? 'font-bold text-on-surface'
-        : 'font-semibold text-muted'}"
-    >
-      Dompet
-    </span>
-  </a>
-
-  <a
-    href="#atur"
-    class="{linkBase} {active === 'atur' ? '' : 'hover:bg-container'}"
-    aria-current={active === 'atur' ? 'page' : undefined}
-  >
-    <span
-      class={active === 'atur'
-        ? 'bg-primary text-on-primary border-2 border-outline rounded-chip px-md py-xs inline-flex items-center'
-        : 'px-md py-xs inline-flex items-center text-on-surface'}
-    >
-      <Icon name="settings" size={active === 'atur' ? 18 : 20} />
-    </span>
-    <span
-      class="font-body text-label-sm {active === 'atur'
-        ? 'font-bold text-on-surface'
-        : 'font-semibold text-muted'}"
-    >
-      Atur
-    </span>
-  </a>
+      <span
+        class={active === item.route
+          ? 'bg-primary text-on-primary border-2 border-outline rounded-chip px-md py-xs inline-flex items-center'
+          : 'px-md py-xs inline-flex items-center text-on-surface'}
+      >
+        <Icon name={item.icon} size={active === item.route ? 18 : 20} />
+      </span>
+      <span
+        class="font-body text-label-sm {active === item.route
+          ? 'font-bold text-on-surface'
+          : 'font-semibold text-muted'}"
+      >
+        {item.label}
+      </span>
+    </a>
+  {/each}
 </nav>

@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   HIDDEN_AMOUNT,
   HIDDEN_AMOUNT_COMPACT,
-  backupReminderText,
   formatClock,
   formatDateKey,
   formatDayLabel,
@@ -84,18 +83,3 @@ describe('label waktu', () => {
   });
 });
 
-describe('pengingat cadangan', () => {
-  const now = new Date(2026, 11, 24, 15, 0, 0);
-
-  it('menampilkan pengingat bila belum pernah atau sudah lewat 30 hari', () => {
-    expect(backupReminderText(null, now)).toBe('Pengingat: cadangkan data setiap 30 hari.');
-    expect(backupReminderText('2026-10-01T10:00:00.000Z', now)).toBe(
-      'Pengingat: cadangkan data setiap 30 hari.',
-    );
-  });
-
-  it('menampilkan tanggal cadangan terakhir bila masih dalam 30 hari', () => {
-    const recent = new Date(2026, 11, 20, 9, 0, 0).toISOString();
-    expect(backupReminderText(recent, now)).toBe('Terakhir dicadangkan: 20 Des 2026');
-  });
-});

@@ -5,6 +5,7 @@ import {
   parseNominalDeepLink,
   parseRoute,
   parseWalletDeepLink,
+  parseWalletFilter,
 } from './routes';
 
 describe('rute hash', () => {
@@ -18,15 +19,23 @@ describe('rute hash', () => {
     expect(parseRoute('#beranda')).toBe('beranda');
     expect(parseRoute('#/riwayat')).toBe('riwayat');
     expect(parseRoute('#dompet?dari=beranda')).toBe('dompet');
-    expect(parseRoute('#atur')).toBe('atur');
+    expect(parseRoute('#rekap')).toBe('rekap');
+    expect(parseRoute('#lainnya')).toBe('lainnya');
+    expect(parseRoute('#pengaturan')).toBe('pengaturan');
     expect(parseRoute('#komponen')).toBe('komponen');
   });
 
-  it('isNavRoute memisahkan layar tambahan dari empat tab navigasi', () => {
+  it('tautan lama #atur diarahkan ke sub-halaman Pengaturan', () => {
+    expect(parseRoute('#atur')).toBe('pengaturan');
+  });
+
+  it('isNavRoute memisahkan empat tab utama dari sub-halaman', () => {
     expect(isNavRoute('beranda')).toBe(true);
-    expect(isNavRoute('riwayat')).toBe(true);
     expect(isNavRoute('dompet')).toBe(true);
-    expect(isNavRoute('atur')).toBe(true);
+    expect(isNavRoute('rekap')).toBe(true);
+    expect(isNavRoute('lainnya')).toBe(true);
+    expect(isNavRoute('riwayat')).toBe(false);
+    expect(isNavRoute('pengaturan')).toBe(false);
     expect(isNavRoute('komponen')).toBe(false);
     expect(isNavRoute('kategori')).toBe(false);
   });
@@ -59,11 +68,13 @@ describe('rute hash', () => {
     expect(parseNominalDeepLink('#widget')).toBeNull();
   });
 
-  it('membaca dompet pilihan dari deep link widget', () => {
+  it('membaca dompet pilihan dari deep link widget dan filter riwayat', () => {
     expect(parseWalletDeepLink('#beranda?catat=pengeluaran&wallet=w-cash')).toBe('w-cash');
     expect(parseWalletDeepLink('#beranda?wallet=abc-123&catat=pemasukan')).toBe('abc-123');
     expect(parseWalletDeepLink('#beranda?wallet=')).toBeNull();
     expect(parseWalletDeepLink('#beranda?catat=pengeluaran')).toBeNull();
     expect(parseWalletDeepLink('#widget')).toBeNull();
+    expect(parseWalletFilter('#riwayat?wallet=w-bca')).toBe('w-bca');
+    expect(parseWalletFilter('#riwayat')).toBeNull();
   });
 });

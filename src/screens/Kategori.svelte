@@ -1,5 +1,6 @@
 ﻿<script lang="ts">
   import CategorySheet from '../components/category/CategorySheet.svelte';
+  import SubpageLayout from '../components/layout/SubpageLayout.svelte';
   import CategorySticker from '../components/stickers/CategorySticker.svelte';
   import Button from '../components/ui/Button.svelte';
   import Icon from '../components/ui/Icon.svelte';
@@ -47,23 +48,12 @@
   }
 </script>
 
-<header class="px-lg pt-lg pb-lg min-h-[80px] flex items-start gap-md">
-  <a
-    href="#riwayat"
-    aria-label="Kembali ke Riwayat"
-    class="w-12 h-12 shrink-0 inline-flex items-center justify-center bg-container text-on-surface border-3 border-outline rounded-card nb-shadow-sm nb-press-sm"
-  >
-    <Icon name="arrow-left" size={22} />
-  </a>
-  <h1 class="font-display text-headline-lg text-on-surface min-w-0">Kelola Kategori</h1>
-</header>
-
-<main class="px-lg flex flex-col gap-lg">
+<SubpageLayout title="Kelola Kategori" backFallback="#lainnya" backLabel="Kembali">
   {#if boot}
     {#each sections as section (section.kind)}
       <section class="flex flex-col gap-md" aria-labelledby={`kategori-${section.kind}`}>
-        <div class="flex items-center justify-between gap-md">
-          <h2 id={`kategori-${section.kind}`} class="font-display text-title-lg text-on-surface">
+        <div class="flex items-center justify-between gap-md min-h-[48px]">
+          <h2 id={`kategori-${section.kind}`} class="font-display text-title-md text-on-surface">
             {section.title}
           </h2>
           <Button
@@ -106,7 +96,7 @@
       </section>
     {/each}
   {/if}
-</main>
+</SubpageLayout>
 
 {#if sheet.type !== 'none'}
   <CategorySheet

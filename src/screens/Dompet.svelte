@@ -99,29 +99,35 @@
           <article
             class="bg-container text-on-surface border-3 border-outline rounded-card p-lg nb-shadow flex flex-col gap-md"
           >
-            <header class="flex items-center justify-between gap-sm">
-              <div class="flex items-center gap-sm min-w-0">
-                <WalletSticker
-                  icon={wallet.icon}
-                  class="shrink-0 {index % 2 === 0 ? 'rotate-[4deg]' : '-rotate-[4deg]'}"
+            <a
+              href="#riwayat?wallet={encodeURIComponent(wallet.id)}"
+              aria-label={`Lihat riwayat ${wallet.name}`}
+              class="flex flex-col gap-md no-underline text-on-surface rounded-sticker"
+            >
+              <header class="flex items-center justify-between gap-sm">
+                <div class="flex items-center gap-sm min-w-0">
+                  <WalletSticker
+                    icon={wallet.icon}
+                    class="shrink-0 {index % 2 === 0 ? 'rotate-[4deg]' : '-rotate-[4deg]'}"
+                  />
+                  <h2 class="font-display text-title-lg text-on-surface truncate">{wallet.name}</h2>
+                </div>
+                <MoneyText
+                  amount={wallet.balance}
+                  privacy={app.privacy}
+                  compact
+                  class="font-display text-title-lg font-bold text-on-surface shrink-0"
                 />
-                <h2 class="font-display text-title-lg text-on-surface truncate">{wallet.name}</h2>
-              </div>
-              <MoneyText
-                amount={wallet.balance}
-                privacy={app.privacy}
-                compact
-                class="font-display text-title-lg font-bold text-on-surface shrink-0"
-              />
-            </header>
+              </header>
 
-            {#if wallet.initial_balance > 0}
-              <div>
-                <Badge tone="income">
-                  Saldo awal {formatMoney(wallet.initial_balance, app.privacy, true)}
-                </Badge>
-              </div>
-            {/if}
+              {#if wallet.initial_balance > 0}
+                <div>
+                  <Badge tone="income">
+                    Saldo awal {formatMoney(wallet.initial_balance, app.privacy, true)}
+                  </Badge>
+                </div>
+              {/if}
+            </a>
 
             <footer class="grid grid-cols-3 gap-sm">
               <button type="button" class={actionSecondary} onclick={() => openAdjust(wallet)}>

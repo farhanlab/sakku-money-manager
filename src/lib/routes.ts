@@ -1,15 +1,30 @@
 import type { TransactionInputKind } from './api';
 
-export type NavRoute = 'beranda' | 'riwayat' | 'dompet' | 'atur';
-export type AppRoute = NavRoute | 'komponen' | 'kategori' | 'widget';
+export type NavRoute = 'beranda' | 'dompet' | 'rekap' | 'lainnya';
+export type AppRoute =
+  | NavRoute
+  | 'riwayat'
+  | 'komponen'
+  | 'kategori'
+  | 'widget'
+  | 'pengaturan';
 
-export const NAV_ROUTES: readonly NavRoute[] = ['beranda', 'riwayat', 'dompet', 'atur'];
+export const NAV_ROUTES: readonly NavRoute[] = ['beranda', 'dompet', 'rekap', 'lainnya'];
 
-export const APP_ROUTES: readonly AppRoute[] = ['komponen', 'kategori', 'widget', ...NAV_ROUTES];
+export const APP_ROUTES: readonly AppRoute[] = [
+  'komponen',
+  'riwayat',
+  'kategori',
+  'widget',
+  'pengaturan',
+  ...NAV_ROUTES,
+];
 
 /** Hash kosong atau tidak dikenal diarahkan ke Beranda. */
 export function parseRoute(hash: string): AppRoute {
   const clean = hash.replace(/^#\/?/, '').split('?')[0];
+  // Kompatibilitas tautan lama: #atur sekarang membuka sub-halaman Pengaturan.
+  if (clean === 'atur') return 'pengaturan';
   return (APP_ROUTES as readonly string[]).includes(clean) ? (clean as AppRoute) : 'beranda';
 }
 
@@ -70,4 +85,9 @@ export function parseWalletDeepLink(hash: string): string | null {
     return trimmed.length > 0 ? trimmed : null;
   }
   return null;
+}
+
+/** Filter dompet awal untuk sub-halaman Riwayat Transaksi: "#riwayat?wallet=<id>". */
+export function parseWalletFilter(hash: string): string | null {
+  return parseWalletDeepLink(hash);
 }

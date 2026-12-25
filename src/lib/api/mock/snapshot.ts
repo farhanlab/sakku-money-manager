@@ -1,6 +1,6 @@
 /** Snapshot widget untuk mock API. */
 
-import { formatMoney, toDateKey } from '../../format';
+import { HIDDEN_AMOUNT_COMPACT, WIDGET_HIDDEN_AMOUNT, formatMoney, toDateKey } from '../../format';
 import type { SakkuData, WidgetSnapshot, WidgetWalletSnapshot } from '../types';
 import { activeWallets, computeSummary } from './ledger';
 import { isPlainObject, storageAvailable } from './utils';
@@ -21,9 +21,13 @@ function buildWidgetSnapshot(data: SakkuData, now: Date): WidgetSnapshot {
     theme: data.settings.theme,
     nickname: data.settings.nickname.trim(),
     balance: visible ? summary.total_balance : null,
-    balance_text: formatMoney(summary.total_balance, privacy),
+    balance_text: visible
+      ? formatMoney(summary.total_balance, 'Visible')
+      : WIDGET_HIDDEN_AMOUNT,
     today_expense: visible ? summary.today_expense : null,
-    today_expense_text: formatMoney(summary.today_expense, privacy, true),
+    today_expense_text: visible
+      ? formatMoney(summary.today_expense, 'Visible', true)
+      : HIDDEN_AMOUNT_COMPACT,
     wallets,
     last_wallet_id: active.some((w) => w.id === lastWalletId) ? lastWalletId : null,
     contains_sensitive_amounts: visible,

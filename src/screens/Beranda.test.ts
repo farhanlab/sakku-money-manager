@@ -22,10 +22,12 @@ describe('Beranda', () => {
     expect(screen.queryByText(/Mode tersembunyi/)).toBeNull();
     expect(screen.queryByText(/dompet aktif/)).toBeNull();
 
+    expect(screen.queryByRole('button', { name: /Tampilkan nominal|Sembunyikan nominal/ })).toBeNull();
     await fireEvent.click(screen.getByRole('button', { name: 'Tampilkan saldo' }));
 
     await waitFor(() => expect(screen.getByText('Rp 4.250.000')).toBeTruthy());
     expect(screen.getByRole('button', { name: 'Sembunyikan saldo' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Tampilkan nominal|Sembunyikan nominal/ })).toBeNull();
     expect(screen.queryByText(/dompet aktif/)).toBeNull();
     expect(screen.getByText('Cash')).toBeTruthy();
     expect(screen.getByText('BCA')).toBeTruthy();
@@ -62,12 +64,13 @@ describe('Beranda', () => {
     render(Beranda);
 
     expect(screen.getByRole('heading', { name: 'Halo, Rani' })).toBeTruthy();
-    expect(screen.getByText('Belum ada transaksi. Masih suci.')).toBeTruthy();
+    expect(screen.getByText('Belum ada transaksi.')).toBeTruthy();
     expect(
       screen.getByText(
-        'Ketuk + buat catat pengeluaran, pemasukan, atau transfer pertama kamu.',
+        'Ketuk tombol + untuk mencatat pengeluaran, pemasukan, atau transfer pertama kamu.',
       ),
     ).toBeTruthy();
+    expect(screen.queryByText(/masih suci/i)).toBeNull();
 
     await fireEvent.click(screen.getByRole('button', { name: 'Catat Sekarang' }));
     expect(app.sheetOpen).toBe(true);

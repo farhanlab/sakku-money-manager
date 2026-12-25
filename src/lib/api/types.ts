@@ -2,6 +2,7 @@
 
 export type PrivacyMode = 'Visible' | 'Hidden';
 export type ThemeMode = 'Light' | 'Dark' | 'System';
+export type WeekStart = 'monday' | 'sunday';
 export type CategoryKind = 'Income' | 'Expense';
 export type TransactionKind = 'Income' | 'Expense' | 'Transfer' | 'Adjustment';
 export type TransactionInputKind = Exclude<TransactionKind, 'Adjustment'>;
@@ -53,6 +54,7 @@ export interface Settings {
   theme: ThemeMode;
   privacy_mode: PrivacyMode;
   month_start_day: number;
+  week_start: WeekStart;
   last_wallet_id: string | null;
   last_backup_at: string | null;
   onboarded: boolean;
@@ -194,6 +196,54 @@ export interface HistoryDayGroup {
 export interface HistoryResult {
   groups: HistoryDayGroup[];
   total_count: number;
+}
+
+export type RecapMode = 'expense' | 'income' | 'both';
+export type RecapPeriod = 'day' | 'week' | 'month' | 'custom';
+
+export interface RecapInput {
+  mode: RecapMode;
+  period: RecapPeriod;
+  start_ts: number;
+  end_ts: number;
+}
+
+export type RecapGranularity = 'four_hour' | 'day' | 'week' | 'month';
+
+export interface RecapSummary {
+  total_expense: number;
+  total_income: number;
+  net: number;
+  tx_count: number;
+  avg_per_day: number;
+}
+
+export interface RecapLinePoint {
+  key: string;
+  label: string;
+  expense: number;
+  income: number;
+}
+
+export interface RecapPieSlice {
+  category_id: string;
+  name: string;
+  color_hex: string;
+  amount: number;
+  percent: number;
+}
+
+export interface RecapResult {
+  granularity: RecapGranularity;
+  summary: RecapSummary;
+  line_series: RecapLinePoint[];
+  pie_expense: RecapPieSlice[];
+  pie_income: RecapPieSlice[];
+}
+
+export interface StorageInfo {
+  data_bytes: number;
+  backup_bytes: number;
 }
 
 export interface CategoryInput {

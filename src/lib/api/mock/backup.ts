@@ -199,6 +199,13 @@ export function parseBackupState(jsonText: string): SakkuData {
   if (privacyMode !== 'Visible' && privacyMode !== 'Hidden') backupFail();
   const monthStartDay = readBackupInt(s.month_start_day);
   if (monthStartDay < 1 || monthStartDay > 28) backupFail();
+  const weekStartRaw = s.week_start;
+  const weekStart =
+    weekStartRaw === undefined || weekStartRaw === null
+      ? 'monday'
+      : weekStartRaw === 'monday' || weekStartRaw === 'sunday'
+        ? weekStartRaw
+        : backupFail();
   const lastRaw = readBackupOptionalString(s.last_wallet_id);
   const activeLast = lastRaw
     ? wallets.find((w) => w.id === lastRaw && w.archived_at === null)
@@ -219,6 +226,7 @@ export function parseBackupState(jsonText: string): SakkuData {
       theme,
       privacy_mode: privacyMode,
       month_start_day: monthStartDay,
+      week_start: weekStart,
       last_wallet_id: activeLast?.id ?? null,
       last_backup_at: lastBackupRaw,
       onboarded: s.onboarded,

@@ -15,6 +15,7 @@ import {
   type TransactionUpdateInput,
   type TransactionView,
   type WalletInput,
+  type WeekStart,
 } from './api';
 
 export interface ToastState {
@@ -61,6 +62,10 @@ class AppStore {
 
   get theme(): ThemeMode {
     return this.bootstrap?.settings.theme ?? 'Light';
+  }
+
+  get weekStart(): WeekStart {
+    return this.bootstrap?.settings.week_start ?? 'monday';
   }
 
   async load(): Promise<void> {
@@ -153,6 +158,19 @@ class AppStore {
     await api.updateSettings({ month_start_day: day });
     await this.refresh();
     this.showToast('Tanggal awal bulan diperbarui.');
+  }
+
+  async setWeekStart(weekStart: WeekStart): Promise<void> {
+    const previous = this.bootstrap?.settings.week_start;
+    this.patchLocalSettings({ week_start: weekStart });
+    try {
+      const settings = await api.updateSettings({ week_start: weekStart });
+      this.applySettings(settings);
+      this.showToast('Awal minggu diperbarui.');
+    } catch (error) {
+      if (previous) this.patchLocalSettings({ week_start: previous });
+      this.showToast(errorMessage(error));
+    }
   }
 
   async restoreBackup(jsonText: string): Promise<void> {

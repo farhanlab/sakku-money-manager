@@ -1,12 +1,8 @@
 export type IconName =
   | 'home'
-  | 'list'
   | 'plus'
-  | 'pencil'
   | 'wallet'
   | 'settings'
-  | 'eye'
-  | 'eye-off'
   | 'close'
   | 'search'
   | 'filter'
@@ -16,7 +12,22 @@ export type IconName =
   | 'chevron-right'
   | 'trash'
   | 'check'
-  | 'arrow-left';
+  | 'arrow-left'
+  | 'chevron-left'
+  | 'pie'
+  | 'more'
+  | 'history'
+  | 'grid'
+  | 'target'
+  | 'file-down'
+  | 'file-up'
+  | 'table'
+  | 'budget'
+  | 'repeat'
+  | 'sun'
+  | 'moon'
+  | 'bell'
+  | 'widget';
 
 export interface StickerOption {
   icon: string;

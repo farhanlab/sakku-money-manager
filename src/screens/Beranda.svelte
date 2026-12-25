@@ -27,7 +27,7 @@
 </script>
 
 {#if boot}
-  <header class="px-lg pt-lg pb-lg min-h-[80px] flex items-start justify-between gap-md">
+  <header class="px-lg pt-lg pb-lg min-h-[80px] flex items-start">
     <div class="flex flex-col min-w-0">
       <h1 class="font-display text-headline-md text-on-surface truncate">
         Halo, {boot.settings.nickname || 'Sobat'}
@@ -68,8 +68,8 @@
       />
     {:else if !hasTransactions}
       <EmptyState
-        title="Belum ada transaksi. Masih suci."
-        description="Ketuk + buat catat pengeluaran, pemasukan, atau transfer pertama kamu."
+        title="Belum ada transaksi."
+        description="Ketuk tombol + untuk mencatat pengeluaran, pemasukan, atau transfer pertama kamu."
         actionLabel="Catat Sekarang"
         onaction={() => app.openSheet('Expense')}
         class="min-h-[340px]"
@@ -91,8 +91,9 @@
 
         <div class="flex gap-md overflow-x-auto no-scrollbar -mx-lg px-lg pb-xs">
           {#each boot.wallets as wallet, index (wallet.id)}
-            <article
-              class="w-[152px] shrink-0 bg-container text-on-surface border-3 border-outline rounded-card p-lg nb-shadow flex flex-col gap-sm"
+            <a
+              href="#riwayat?wallet={encodeURIComponent(wallet.id)}"
+              class="w-[152px] shrink-0 bg-container text-on-surface border-3 border-outline rounded-card p-lg nb-shadow flex flex-col gap-sm no-underline"
             >
               <div class="flex items-center justify-between gap-xs">
                 <Badge tone={normalizeTone(wallet.color)}>{wallet.name}</Badge>
@@ -107,7 +108,7 @@
                 compact
                 class="font-display text-title-md font-bold text-on-surface"
               />
-            </article>
+            </a>
           {/each}
         </div>
       </section>

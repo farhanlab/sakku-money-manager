@@ -28,7 +28,11 @@ function readPersisted(): SakkuData | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
-    return looksLikeState(parsed) ? parsed : null;
+    if (!looksLikeState(parsed)) return null;
+    if (parsed.settings.week_start !== 'monday' && parsed.settings.week_start !== 'sunday') {
+      parsed.settings.week_start = 'monday';
+    }
+    return parsed;
   } catch {
     return null;
   }

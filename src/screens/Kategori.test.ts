@@ -23,9 +23,19 @@ describe('Kelola Kategori', () => {
       expect(screen.getByRole('button', { name })).toBeTruthy();
     }
     expect(screen.getAllByRole('button', { name: 'Lainnya' })).toHaveLength(2);
-    expect(
-      screen.getByRole('link', { name: 'Kembali ke Riwayat' }).getAttribute('href'),
-    ).toBe('#riwayat');
+    expect(screen.getByRole('link', { name: 'Kembali' }).getAttribute('href')).toBe('#lainnya');
+  });
+
+  it('tombol kembali mengikuti back stack halaman asal, bukan hardcode Riwayat', async () => {
+    history.replaceState(null, '', '#lainnya');
+    window.location.hash = '#kategori';
+    render(Kategori);
+
+    const back = screen.getByRole('link', { name: 'Kembali' });
+    expect(back.getAttribute('href')).toBe('#lainnya');
+    await fireEvent.click(back);
+    await waitFor(() => expect(window.location.hash).toBe('#lainnya'));
+    history.replaceState(null, '', '#');
   });
 
   it('menambah kategori pengeluaran baru dengan ikon dan warna', async () => {

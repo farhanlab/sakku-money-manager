@@ -1,13 +1,14 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import FilterSheet from '../components/history/FilterSheet.svelte';
   import HistoryRow from '../components/history/HistoryRow.svelte';
+  import SubpageLayout from '../components/layout/SubpageLayout.svelte';
   import Button from '../components/ui/Button.svelte';
   import Chip from '../components/ui/Chip.svelte';
   import EmptyState from '../components/ui/EmptyState.svelte';
   import ErrorState from '../components/ui/ErrorState.svelte';
   import Icon from '../components/ui/Icon.svelte';
   import LoadingState from '../components/ui/LoadingState.svelte';
-  import TextField from '../components/ui/TextField.svelte';
   import {
     api,
     type HistoryDayGroup,
@@ -17,6 +18,13 @@
   } from '../lib/api';
   import { app, errorMessage } from '../lib/app-state.svelte';
   import { formatDateKey, formatDayLabel, formatMoney, parseDateKey } from '../lib/format';
+  import { parseWalletFilter } from '../lib/routes';
+
+  let {
+    initialWalletId = null,
+  }: {
+    initialWalletId?: string | null;
+  } = $props();
 
   type KindFilter = TransactionKind | 'all';
 
@@ -34,7 +42,12 @@
 
   let visibleCount = $state(PAGE_SIZE);
   let kindFilter = $state<KindFilter>('all');
-  let walletId = $state<string | null>(null);
+  let walletId = $state<string | null>(
+    untrack(() =>
+      initialWalletId ??
+      parseWalletFilter(typeof window !== 'undefined' ? window.location.hash : ''),
+    ),
+  );
   let categoryId = $state<string | null>(null);
   let dateFrom = $state('');
   let dateTo = $state('');
@@ -91,6 +104,11 @@
       return true;
     }),
   );
+
+  // Prop dari hash (#riwayat?wallet=...) diterapkan saat navigasi berikutnya.
+  $effect(() => {
+    if (initialWalletId) walletId = initialWalletId;
+  });
 
   // Kalau dompet/kategori yang difilter sudah dihapus, lepaskan filternya.
   $effect(() => {
@@ -185,38 +203,43 @@
   }
 </script>
 
-<header class="px-lg pt-lg pb-lg min-h-[80px] flex items-start justify-between gap-md">
-  <h1 class="font-display text-headline-lg text-on-surface">Riwayat</h1>
-  <button
-    type="button"
-    onclick={() => (showFilter = true)}
-    class="min-h-[48px] px-lg bg-container text-on-surface border-3 border-outline rounded-card font-body font-bold text-label-lg inline-flex items-center gap-xs nb-shadow-sm nb-press-sm"
-  >
-    <Icon name="filter" size={18} />
-    <span>Filter</span>
-    {#if extraFilterCount > 0}
-      <span
-        class="min-w-[22px] h-[22px] px-xs rounded-chip bg-primary text-on-primary border-2 border-outline inline-flex items-center justify-center text-label-sm font-bold"
-        aria-label="{extraFilterCount} filter aktif"
+<SubpageLayout title="Riwayat Transaksi" backFallback="#beranda" backLabel="Kembali">
+  <div class="flex flex-col gap-xs">
+    <label for="riwayat-search" class="font-body text-label-lg font-bold text-on-surface">
+      Cari transaksi
+    </label>
+    <div class="nb-field-split">
+      <div class="nb-field-split-input">
+        <span class="inline-flex shrink-0 text-on-surface" aria-hidden="true">
+          <Icon name="search" size={20} />
+        </span>
+        <input
+          id="riwayat-search"
+          type="search"
+          inputmode="search"
+          autocomplete="off"
+          placeholder="Cari catatan, kategori, dompet, nominal..."
+          bind:value={searchQuery}
+        />
+      </div>
+      <button
+        type="button"
+        aria-label={extraFilterCount > 0 ? `Filter (${extraFilterCount} aktif)` : 'Filter'}
+        onclick={() => (showFilter = true)}
+        class="nb-field-split-action relative"
       >
-        {extraFilterCount}
-      </span>
-    {/if}
-  </button>
-</header>
-
-<main class="px-lg flex flex-col gap-lg">
-  <TextField
-    label="Cari catatan"
-    type="search"
-    inputmode="search"
-    placeholder="Cari isi catatan..."
-    bind:value={searchQuery}
-  >
-    {#snippet icon()}
-      <Icon name="search" size={20} />
-    {/snippet}
-  </TextField>
+        <Icon name="filter" size={20} />
+        {#if extraFilterCount > 0}
+          <span
+            class="absolute top-[3px] right-[3px] min-w-[18px] h-[18px] px-[3px] rounded-chip bg-primary text-on-primary border-2 border-outline inline-flex items-center justify-center font-body text-[10px] leading-none font-bold tabular-nums"
+            aria-hidden="true"
+          >
+            {extraFilterCount}
+          </span>
+        {/if}
+      </button>
+    </div>
+  </div>
 
   <div
     class="flex gap-sm overflow-x-auto no-scrollbar -mx-lg px-lg py-xs"
@@ -265,8 +288,8 @@
         />
       {:else}
         <EmptyState
-          title="Belum ada transaksi. Masih suci."
-          description="Ketuk + buat catat pengeluaran, pemasukan, atau transfer pertama kamu."
+          title="Belum ada transaksi."
+          description="Ketuk tombol + untuk mencatat pengeluaran, pemasukan, atau transfer pertama kamu."
           actionLabel="Catat Sekarang"
           onaction={() => app.openSheet('Expense')}
           class="min-h-[300px]"
@@ -309,7 +332,7 @@
       {/if}
     {/if}
   {/if}
-</main>
+</SubpageLayout>
 
 {#if showFilter && boot}
   <FilterSheet

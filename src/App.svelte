@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import BottomNav from './components/layout/BottomNav.svelte';
-  import KitPage from './components/kit/KitPage.svelte';
+  import KitPage from './dev/KitPage.svelte';
   import TransactionSheet from './components/transaction/TransactionSheet.svelte';
   import ErrorState from './components/ui/ErrorState.svelte';
   import LoadingState from './components/ui/LoadingState.svelte';
@@ -14,14 +14,17 @@
     parseNominalDeepLink,
     parseRoute,
     parseWalletDeepLink,
+    parseWalletFilter,
     type AppRoute,
   } from './lib/routes';
   import { applyTheme, systemPrefersDark } from './lib/theme';
-  import Atur from './screens/Atur.svelte';
   import Beranda from './screens/Beranda.svelte';
   import Dompet from './screens/Dompet.svelte';
   import Kategori from './screens/Kategori.svelte';
+  import Lainnya from './screens/Lainnya.svelte';
   import Onboarding from './screens/Onboarding.svelte';
+  import Pengaturan from './screens/Pengaturan.svelte';
+  import Rekap from './screens/Rekap.svelte';
   import Riwayat from './screens/Riwayat.svelte';
   import WidgetPreview from './screens/WidgetPreview.svelte';
 
@@ -36,10 +39,10 @@
 
   /** Diisi saat deep link hash membawa ?catat=...&nominal=...&wallet=... */
   let catatDeepLink = $state<CatatDeepLink | null>(null);
+  /** Filter dompet awal untuk sub-halaman Riwayat Transaksi (#riwayat?wallet=...). */
+  let historyWalletFilter = $state<string | null>(null);
 
-  const activeNav = $derived(
-    route === 'kategori' ? 'riwayat' : isNavRoute(route) ? route : null,
-  );
+  const activeNav = $derived(isNavRoute(route) ? route : null);
 
   async function handleSheetSave(input: TransactionUpdateInput) {
     const editing = app.editingTransaction;
@@ -68,7 +71,11 @@
       };
     }
     route = parseRoute(rawHash);
-    const canonical = `#${route}`;
+    historyWalletFilter = route === 'riwayat' ? parseWalletFilter(rawHash) : null;
+    const canonical =
+      route === 'riwayat' && historyWalletFilter
+        ? `#riwayat?wallet=${encodeURIComponent(historyWalletFilter)}`
+        : `#${route}`;
     if (rawHash !== canonical) {
       history.replaceState(null, '', canonical);
     }
@@ -148,31 +155,36 @@
   <Onboarding oncomplete={handleOnboardingComplete} />
 {:else if app.bootstrap}
   <div
-    class="min-h-dvh w-full max-w-[390px] mx-auto text-on-surface font-body pb-nav safe-top {route ===
-    'widget'
-      ? 'bg-muted/20'
-      : route === 'komponen'
-        ? 'bg-surface'
-        : 'bg-surface'}"
+    class="min-h-dvh w-full max-w-[390px] mx-auto bg-surface text-on-surface font-body safe-top {isNavRoute(
+      route,
+    )
+      ? 'pb-nav'
+      : 'pb-lg'}"
   >
     {#if route === 'komponen'}
       <KitPage />
     {:else if route === 'beranda'}
       <Beranda />
-    {:else if route === 'riwayat'}
-      <Riwayat />
     {:else if route === 'dompet'}
       <Dompet />
+    {:else if route === 'rekap'}
+      <Rekap />
+    {:else if route === 'lainnya'}
+      <Lainnya />
+    {:else if route === 'riwayat'}
+      <Riwayat initialWalletId={historyWalletFilter} />
     {:else if route === 'kategori'}
       <Kategori />
     {:else if route === 'widget'}
       <WidgetPreview />
-    {:else if route === 'atur'}
-      <Atur />
+    {:else if route === 'pengaturan'}
+      <Pengaturan />
     {/if}
   </div>
 
-  <BottomNav active={activeNav} onplus={() => app.openSheet('Expense')} />
+  {#if isNavRoute(route)}
+    <BottomNav active={activeNav} onplus={() => app.openSheet('Expense')} />
+  {/if}
 
   {#if app.sheetOpen}
     <TransactionSheet

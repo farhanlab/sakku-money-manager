@@ -1,22 +1,22 @@
 <script lang="ts">
-  import { app } from '../../lib/app-state.svelte';
-  import { CATEGORY_ICON_OPTIONS, WALLET_ICON_OPTIONS } from '../../lib/icons';
-  import type { Tone } from '../../lib/tone';
-  import CategorySticker from '../stickers/CategorySticker.svelte';
-  import SakkuLogo from '../stickers/SakkuLogo.svelte';
-  import SunglassesSticker from '../stickers/SunglassesSticker.svelte';
-  import WalletSticker from '../stickers/WalletSticker.svelte';
-  import Button from '../ui/Button.svelte';
-  import Card from '../ui/Card.svelte';
-  import Chip from '../ui/Chip.svelte';
-  import EmptyState from '../ui/EmptyState.svelte';
-  import ErrorState from '../ui/ErrorState.svelte';
-  import Icon from '../ui/Icon.svelte';
-  import IconButton from '../ui/IconButton.svelte';
-  import MoneyText from '../ui/MoneyText.svelte';
-  import SegmentedTabs from '../ui/SegmentedTabs.svelte';
-  import TextField from '../ui/TextField.svelte';
-  import Toggle from '../ui/Toggle.svelte';
+  import { app } from '../lib/app-state.svelte';
+  import { CATEGORY_ICON_OPTIONS, WALLET_ICON_OPTIONS } from '../lib/icons';
+  import type { Tone } from '../lib/tone';
+  import CategorySticker from '../components/stickers/CategorySticker.svelte';
+  import SakkuLogo from '../components/stickers/SakkuLogo.svelte';
+  import SunglassesSticker from '../components/stickers/SunglassesSticker.svelte';
+  import WalletSticker from '../components/stickers/WalletSticker.svelte';
+  import Button from '../components/ui/Button.svelte';
+  import Card from '../components/ui/Card.svelte';
+  import Chip from '../components/ui/Chip.svelte';
+  import EmptyState from '../components/ui/EmptyState.svelte';
+  import ErrorState from '../components/ui/ErrorState.svelte';
+  import Icon from '../components/ui/Icon.svelte';
+  import IconButton from '../components/ui/IconButton.svelte';
+  import MoneyText from '../components/ui/MoneyText.svelte';
+  import SegmentedTabs from '../components/ui/SegmentedTabs.svelte';
+  import TextField from '../components/ui/TextField.svelte';
+  import Toggle from './Toggle.svelte';
 
   const boot = $derived(app.bootstrap);
 
@@ -149,7 +149,7 @@
       </button>
 
       <p class="font-body text-label-sm text-muted text-pretty">
-        Ketuk kartu saldo untuk berganti mode. Mode tersembunyi memakai "Rp ••••••••" di saldo dan
+        Ketuk kartu saldo untuk berganti mode. Mode tersembunyi memakai "Rp ••••••" di saldo dan
         riwayat.
       </p>
     </section>

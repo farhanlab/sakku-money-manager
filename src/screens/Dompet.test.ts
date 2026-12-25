@@ -26,6 +26,9 @@ describe('Dompet', () => {
     expect(screen.getByRole('heading', { name: 'Cash' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'BCA' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'GoPay' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Lihat riwayat Cash' }).getAttribute('href')).toMatch(
+      /^#riwayat\?wallet=/,
+    );
     expect(screen.getByText('Rp 450.000')).toBeTruthy();
     expect(screen.getByText('Rp 3.200.000')).toBeTruthy();
     expect(screen.getByText('Rp 600.000')).toBeTruthy();

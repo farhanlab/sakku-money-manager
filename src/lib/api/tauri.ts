@@ -16,7 +16,10 @@ import {
   type DeleteWalletResult,
   type HistoryResult,
   type OverdraftCheck,
+  type RecapInput,
+  type RecapResult,
   type Settings,
+  type StorageInfo,
   type Summary,
   type Transaction,
   type TransactionInput,
@@ -83,6 +86,14 @@ export const tauriApi: SakkuApi = {
         search: filter.search ?? null,
       },
     }),
+  getRecap: (input: RecapInput) =>
+    callTauri<RecapResult>('get_recap', {
+      mode: input.mode,
+      period: input.period,
+      start_ts: input.start_ts,
+      end_ts: input.end_ts,
+    }),
+  getStorageInfo: () => callTauri<StorageInfo>('get_storage_info'),
   createCategory: (input) => callTauri<Category>('create_category', { input }),
   updateCategory: (id, input) => callTauri<Category>('update_category', { id, input }),
   getCategoryDeletionInfo: (id) =>

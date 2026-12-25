@@ -1,14 +1,18 @@
 import type { PrivacyMode, TransactionKind } from './api';
+import { MONTHS_SHORT_ID } from './local-date';
 
-export const HIDDEN_AMOUNT = 'Rp ••••••••';
+export { MONTHS_SHORT_ID } from './local-date';
+
+/** Half Privacy aplikasi selalu memakai panjang titik tetap 6. */
+export const HIDDEN_AMOUNT = 'Rp ••••••';
 export const HIDDEN_AMOUNT_COMPACT = 'Rp ••••••';
+/** Widget Android punya format privasi sendiri (6 titik) yang terpisah dari aplikasi. */
+export const WIDGET_HIDDEN_AMOUNT = 'Rp ••••••';
 
 const rupiahFormatter = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
   useGrouping: true,
 });
-
-const MONTHS_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
 /** 1250000 -> "1.250.000" (tanpa "Rp"). */
 export function groupDigits(amount: number): string {
@@ -24,7 +28,7 @@ export function formatRupiah(amount: number): string {
   return value < 0 ? `- ${body}` : body;
 }
 
-/** Format saldo dengan mode privasi. Mode tersembunyi memakai "Rp ••••••••". */
+/** Format saldo dengan mode privasi. Mode tersembunyi memakai "Rp ••••••". */
 export function formatMoney(amount: number, privacy: PrivacyMode = 'Visible', compact = false): string {
   if (privacy === 'Hidden') return compact ? HIDDEN_AMOUNT_COMPACT : HIDDEN_AMOUNT;
   return formatRupiah(amount);
@@ -111,20 +115,25 @@ export function formatDateKey(key: string): string {
   return `${date.getDate()} ${MONTHS_SHORT_ID[date.getMonth()]} ${date.getFullYear()}`;
 }
 
-export const BACKUP_REMINDER_DAYS = 30;
+/** Tanggal singkat untuk pill tile cadangan, mis. "25 Des". */
+export function formatShortDate(value: Date | string): string {
+  const date = typeof value === 'string' ? new Date(value) : value;
+  if (Number.isNaN(date.getTime())) return '';
+  return `${date.getDate()} ${MONTHS_SHORT_ID[date.getMonth()]}`;
+}
 
-/** Banner Data & Cadangan: pengingat 30 hari atau tanggal cadangan terakhir. */
-export function backupReminderText(
-  lastBackupAt: string | null | undefined,
-  now: Date = new Date(),
-): string {
-  const reminder = 'Pengingat: cadangkan data setiap 30 hari.';
-  if (!lastBackupAt) return reminder;
-  const date = new Date(lastBackupAt);
-  if (Number.isNaN(date.getTime())) return reminder;
-  const ageMs = now.getTime() - date.getTime();
-  if (ageMs >= BACKUP_REMINDER_DAYS * 24 * 60 * 60 * 1000) return reminder;
-  return `Terakhir dicadangkan: ${formatDateKey(toDateKey(date))}`;
+/** Ukuran file ringkas untuk info penyimpanan lokal. */
+export function formatBytes(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit += 1;
+  }
+  const rounded = unit === 0 ? Math.round(value) : Math.round(value * 10) / 10;
+  return `${String(rounded).replace('.', ',')} ${units[unit]}`;
 }
 
 /** Label tanggal ringkas untuk grup riwayat: "Hari ini, 24 Des". */
