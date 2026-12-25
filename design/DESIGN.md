@@ -97,7 +97,7 @@ Widget final adalah **4×2 wide ultra-minimal** (satu-satunya provider):
 | `atur` | Referensi historis | Layar `Atur` lama; tidak dirutekan lagi pada aplikasi aktif. |
 | `beranda`, `beranda-gelap` | Referensi aktif (historis) | Jangan salin grid/istilah lama; kanvas final solid flat. |
 | `catat-transaksi`, `riwayat`, `dompet` | Referensi aktif (historis) | Gunakan hierarki dan komponen; teks mengikuti istilah terbaru. |
-| `lainnya`, `rekap` | Referensi aktif (baru) | Export desain tab `Lainnya` dan `Rekap` beserta `screen.png`; jangan diubah tanpa keputusan pemilik. |
+| `lainnya`, `rekap` | Referensi aktif (baru) | Export desain tab `Lainnya` dan `Rekap`; `screen.png` memakai screenshot build APK terbaru. |
 
 Folder `design/` dipertahankan sebagai arsip referensi; jangan dihapus permanen tanpa
 keputusan pemilik proyek. Jangan menyalin HTML Stitch mentah ke komponen produksi.

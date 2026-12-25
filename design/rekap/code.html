@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15 - Rekap — Sakku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD93D',
+        'on-primary': '#111111',
+        'income': '#6BE585',
+        'on-income': '#111111',
+        'expense': '#FF6B6B',
+        'on-expense': '#111111',
+        'transfer': '#6CB4FF',
+        'on-transfer': '#111111',
+        'secondary': '#B892FF',
+        'on-secondary': '#111111',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-surface': '#FFF6E5',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#111111',
+        'light-outline': '#111111',
+        'light-muted': '#4A453C',
+        'dark-surface': '#141414',
+        'dark-on-surface': '#F5F5F5',
+        'dark-surface-container': '#1F1F1F',
+        'dark-on-surface-container': '#F5F5F5',
+        'dark-outline': '#F5F5F5',
+        'dark-muted': '#B8B8B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'sheet': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .nb-shadow { box-shadow: 4px 4px 0px #111111; }
+    .nb-shadow-sm { box-shadow: 2px 2px 0px #111111; }
+    .nb-press:active { transform: translate(4px, 4px); box-shadow: none; }
+    .tabular-lining {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex justify-center">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-surface flex flex-col pb-[112px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-lg pt-xl pb-md flex items-center justify-between gap-md">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Rekap</h1>
+    </header>
+
+    <main class="px-lg flex flex-col gap-lg">
+
+      <!-- Segmented Control (Pengeluaran | Pemasukan | Keduanya) -->
+      <section aria-label="Jenis rekap" class="bg-light-surface-container border-[3px] border-light-outline rounded p-xs nb-shadow-sm grid grid-cols-3 gap-xs">
+        <button type="button" aria-pressed="true" class="min-h-[48px] bg-primary text-on-primary border-[2px] border-light-outline rounded-sm font-label text-label-lg font-bold flex items-center justify-center">Pengeluaran</button>
+        <button type="button" aria-pressed="false" class="min-h-[48px] bg-light-surface-container text-light-muted rounded-sm font-label text-label-lg flex items-center justify-center">Pemasukan</button>
+        <button type="button" aria-pressed="false" class="min-h-[48px] bg-light-surface-container text-light-muted rounded-sm font-label text-label-lg flex items-center justify-center">Keduanya</button>
+      </section>
+
+      <!-- Period Selector Chips (Hari | Minggu | Bulan | Custom) -->
+      <section aria-label="Rentang waktu" class="flex items-center justify-between gap-xs">
+        <button type="button" class="min-h-[48px] px-md bg-light-surface-container text-light-on-surface border-[2.5px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">Hari</button>
+        <button type="button" class="min-h-[48px] px-md bg-light-surface-container text-light-on-surface border-[2.5px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">Minggu</button>
+        <button type="button" aria-pressed="true" class="min-h-[48px] px-md bg-primary text-on-primary border-[2.5px] border-light-outline rounded-pill font-label text-label-lg font-bold nb-shadow-sm inline-flex items-center justify-center">Bulan</button>
+        <button type="button" class="min-h-[48px] px-md bg-light-surface-container text-light-on-surface border-[2.5px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">Custom</button>
+      </section>
+
+      <!-- Period Navigator -->
+      <section aria-label="Pilih bulan" class="flex items-center justify-between gap-sm">
+        <button type="button" aria-label="Bulan sebelumnya" class="w-[48px] h-[48px] bg-light-surface-container text-light-on-surface border-[2.5px] border-light-outline rounded-sm nb-shadow-sm nb-press inline-flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Desember 2026</p>
+        <button type="button" aria-label="Bulan berikutnya" class="w-[48px] h-[48px] bg-light-surface-container text-light-on-surface border-[2.5px] border-light-outline rounded-sm nb-shadow-sm nb-press inline-flex items-center justify-center shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Summary Card -->
+      <section data-component-id="card-summary-rekap" data-component-type="card" data-component-variant="elevated" class="bg-expense text-on-expense border-[3px] border-light-outline rounded p-lg nb-shadow flex flex-col gap-sm">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-expense">Total Pengeluaran</span>
+          <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-lining text-on-expense">Rp 2.850.000</p>
+        </div>
+        <div class="pt-sm border-t-[2px] border-light-outline flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-expense tabular-lining">42 transaksi</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-expense tabular-lining">Rata-rata Rp 114.000/hari</span>
+        </div>
+      </section>
+
+      <!-- Line Chart Card: Tren Pengeluaran -->
+      <section class="bg-light-surface-container border-[3px] border-light-outline rounded p-md nb-shadow flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tren Pengeluaran</h2>
+        </div>
+
+        <div class="relative w-full">
+          <!-- Highlighted Data Point Dark Tooltip Pill -->
+          <div class="flex justify-center mb-xs">
+            <span class="bg-light-on-surface text-light-surface-container rounded-pill px-md py-xs font-label text-label-sm font-bold tabular-lining">
+              15 Des · Rp 185.000
+            </span>
+          </div>
+
+          <svg viewBox="0 0 310 156" class="w-full h-auto overflow-visible" role="img" aria-label="Grafik tren pengeluaran harian bulan Desember 2026">
+            <!-- Horizontal dashed guides -->
+            <line x1="38" y1="16" x2="302" y2="16" stroke="#111111" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 4"></line>
+            <line x1="38" y1="66" x2="302" y2="66" stroke="#111111" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 4"></line>
+            <line x1="38" y1="116" x2="302" y2="116" stroke="#111111" stroke-opacity="0.28" stroke-width="1.5"></line>
+
+            <!-- Y-axis compact ticks -->
+            <text x="32" y="20" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">200rb</text>
+            <text x="32" y="70" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">100rb</text>
+            <text x="32" y="120" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">0</text>
+
+            <!-- Vertical guide on highlighted point (15 Des) -->
+            <line x1="164" y1="10" x2="164" y2="116" stroke="#111111" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="3 3"></line>
+
+            <!-- Smooth/crisp single line -->
+            <path d="M 44 88 C 60 80, 72 64, 86 72 C 102 82, 114 96, 128 66 C 142 38, 152 24, 164 24 C 178 24, 192 78, 208 82 C 224 86, 236 52, 252 58 C 268 64, 282 74, 298 68" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+            <!-- Highlighted data point (15 Des · Rp 185.000) -->
+            <circle cx="164" cy="24" r="6.5" fill="#FF6B6B" stroke="#111111" stroke-width="3"></circle>
+
+            <!-- Sparse X-axis labels -->
+            <text x="44" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">1</text>
+            <text x="86" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">5</text>
+            <text x="128" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">10</text>
+            <text x="164" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#111111">15</text>
+            <text x="208" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">20</text>
+            <text x="252" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">25</text>
+            <text x="298" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#111111">30</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Donut / Pie Chart Card: Proporsi Kategori -->
+      <section class="bg-light-surface-container border-[3px] border-light-outline rounded p-md nb-shadow flex flex-col gap-md">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Proporsi Kategori</h2>
+
+        <!-- Centered Donut Chart with Total Inside (C = 2 * pi * 68 = 427.26) -->
+        <div class="flex justify-center py-xs">
+          <div class="relative w-[184px] h-[184px] flex items-center justify-center">
+            <svg viewBox="0 0 184 184" class="w-full h-full -rotate-90" role="img" aria-label="Diagram donat proporsi kategori pengeluaran">
+              <!-- Outer & inner crisp ink rings -->
+              <circle cx="92" cy="92" r="68" fill="none" stroke="#111111" stroke-width="34"></circle>
+              <!-- Makan & Minum: 42% (179.45) -->
+              <circle cx="92" cy="92" r="68" fill="none" stroke="#FF6B6B" stroke-width="28" stroke-dasharray="179.45 427.26" stroke-dashoffset="0"></circle>
+              <!-- Transport: 23% (98.27) -->
+              <circle cx="92" cy="92" r="68" fill="none" stroke="#FFD93D" stroke-width="28" stroke-dasharray="98.27 427.26" stroke-dashoffset="-179.45"></circle>
+              <!-- Belanja: 18% (76.91) -->
+              <circle cx="92" cy="92" r="68" fill="none" stroke="#B892FF" stroke-width="28" stroke-dasharray="76.91 427.26" stroke-dashoffset="-277.72"></circle>
+              <!-- Tagihan: 11% (47.00) -->
+              <circle cx="92" cy="92" r="68" fill="none" stroke="#6CB4FF" stroke-width="28" stroke-dasharray="47.00 427.26" stroke-dashoffset="-354.63"></circle>
+              <!-- Lainnya: 6% (25.63) -->
+              <circle cx="92" cy="92" r="68" fill="none" stroke="#6BE585" stroke-width="28" stroke-dasharray="25.63 427.26" stroke-dashoffset="-401.63"></circle>
+              <!-- Inner white hole with crisp border -->
+              <circle cx="92" cy="92" r="54" fill="#FFFFFF" stroke="#111111" stroke-width="3"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Total</span>
+              <span class="font-title text-label-lg font-bold text-light-on-surface tabular-lining">Rp 2.850.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical Breakdown List (largest to smallest) -->
+        <ul class="flex flex-col divide-y-[2px] divide-light-outline border-t-[2px] border-light-outline">
+          <li class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-4 h-4 bg-expense border-[2px] border-light-outline rounded-sm shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface">Makan &amp; Minum</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-lining">42%</span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface tabular-lining">Rp 1.197.000</span>
+            </div>
+          </li>
+          <li class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-4 h-4 bg-primary border-[2px] border-light-outline rounded-sm shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface">Transport</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-lining">23%</span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface tabular-lining">Rp 655.500</span>
+            </div>
+          </li>
+          <li class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-4 h-4 bg-secondary border-[2px] border-light-outline rounded-sm shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface">Belanja</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-lining">18%</span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface tabular-lining">Rp 513.000</span>
+            </div>
+          </li>
+          <li class="py-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-4 h-4 bg-transfer border-[2px] border-light-outline rounded-sm shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface">Tagihan</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-lining">11%</span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface tabular-lining">Rp 313.500</span>
+            </div>
+          </li>
+          <li class="pt-sm flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="w-4 h-4 bg-income border-[2px] border-light-outline rounded-sm shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface">Lainnya</span>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-lining">6%</span>
+              <span data-design-text-token="label-lg" class="font-title text-label-lg text-light-on-surface tabular-lining">Rp 171.000</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5-slot: Beranda, Dompet, center '+', Rekap ACTIVE, Lainnya) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface border-t-[3px] border-light-outline px-sm py-sm flex items-center justify-around z-30">
+      <a href="#beranda" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-on-surface">
+        <span class="px-md py-xs inline-flex items-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Beranda</span>
+      </a>
+
+      <a href="#dompet" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-on-surface">
+        <span class="px-md py-xs inline-flex items-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="14" rx="3"></rect>
+            <path d="M16 13h4"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Dompet</span>
+      </a>
+
+      <button type="button" aria-label="Catat Transaksi" class="w-[56px] h-[56px] -mt-[28px] bg-primary text-on-primary border-[3px] border-light-outline rounded-full nb-shadow nb-press flex items-center justify-center shrink-0 transition-transform duration-press ease-press">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+
+      <a href="#rekap" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs">
+        <span class="bg-primary text-on-primary border-[2px] border-light-outline rounded-pill px-md py-xs inline-flex items-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Rekap</span>
+      </a>
+
+      <a href="#lainnya" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-on-surface">
+        <span class="px-md py-xs inline-flex items-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.5" fill="#111111"></circle>
+            <circle cx="12" cy="12" r="1.5" fill="#111111"></circle>
+            <circle cx="19" cy="12" r="1.5" fill="#111111"></circle>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Lainnya</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

@@ -30,19 +30,22 @@ Catatan keuangan pribadi 100% offline untuk HP: semua data tersimpan di perangka
 
 ### Tampilan aplikasi
 
-Tampilan final Neo Brutalism solid flat dengan data contoh mode mock, tema terang dan gelap.
+Tampilan final Neo Brutalism solid flat dari build terbaru dengan data contoh mode mock, tema terang dan gelap.
 
 | Beranda | Riwayat | Catat Transaksi |
 | :---: | :---: | :---: |
 | [![Beranda](docs/preview/beranda.png)](docs/preview/beranda.png) | [![Riwayat](docs/preview/riwayat.png)](docs/preview/riwayat.png) | [![Catat Transaksi](docs/preview/catat-transaksi.png)](docs/preview/catat-transaksi.png) |
-| Saldo, dompet, ringkasan bulan ini | Pencarian, filter, riwayat per hari | Bottom sheet Pengeluaran, Pemasukan, Transfer |
+| Saldo, dompet, ringkasan bulan ini | Pencarian dan riwayat per hari | Bottom sheet Pengeluaran, Pemasukan, Transfer |
 
-| Dompet | Mode Gelap |
-| :---: | :---: |
-| [![Dompet](docs/preview/dompet.png)](docs/preview/dompet.png) | [![Mode Gelap](docs/preview/beranda-gelap.png)](docs/preview/beranda-gelap.png) |
-| Kelola dompet dan saldo awal | Tema gelap dengan aksen yang sama |
+| Dompet | Rekap | Lainnya |
+| :---: | :---: | :---: |
+| [![Dompet](docs/preview/dompet.png)](docs/preview/dompet.png) | [![Rekap](docs/preview/rekap.png)](docs/preview/rekap.png) | [![Lainnya](docs/preview/lainnya.png)](docs/preview/lainnya.png) |
+| Kelola dompet dan saldo awal | Ringkasan, chart SVG murni, proporsi kategori | 12 tile: backup, ekspor, widget, pengaturan |
 
-> Catatan: screenshot layar `Rekap`, `Lainnya`, dan `Pengaturan` akan diperbarui menyusul.
+| Pengaturan | Kategori | Mode Gelap |
+| :---: | :---: | :---: |
+| [![Pengaturan](docs/preview/pengaturan.png)](docs/preview/pengaturan.png) | [![Kategori](docs/preview/kategori.png)](docs/preview/kategori.png) | [![Mode Gelap](docs/preview/beranda-gelap.png)](docs/preview/beranda-gelap.png) |
+| Awal Minggu, penyimpanan lokal, reset data | Kelola kategori pengeluaran dan pemasukan | Tema gelap dengan aksen yang sama |
 
 ### Widget Android 4×2
 
@@ -180,7 +183,9 @@ Hasil build:
 
 ### Rilis
 
-APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanlab/sakku-money-manager/releases/latest): `sakku-1.0.0-arm64-release.apk` beserta checksum `.sha256`. Artefak rilis dibuat ulang terpisah dari repository kerja.
+APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanlab/sakku-money-manager/releases/latest): `sakku-1.0.0-arm64-release.apk` (arm64-v8a, 11,8 MB) beserta checksum `.sha256`. Aset rilis memakai build APK terbaru dari kode di repository ini.
+
+**SHA-256:** `4A528000FE6E1AEBADF78810248CAFBFB97C0C1DD0D6F4BA36BF38D86F0471DF`
 
 ### Penandatanganan APK
 

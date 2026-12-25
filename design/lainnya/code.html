@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>16 - Lainnya — Sakku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD93D',
+        'on-primary': '#111111',
+        'income': '#6BE585',
+        'on-income': '#111111',
+        'expense': '#FF6B6B',
+        'on-expense': '#111111',
+        'transfer': '#6CB4FF',
+        'on-transfer': '#111111',
+        'secondary': '#B892FF',
+        'on-secondary': '#111111',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-surface': '#FFF6E5',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#111111',
+        'light-outline': '#111111',
+        'light-muted': '#4A453C',
+        'dark-surface': '#141414',
+        'dark-on-surface': '#F5F5F5',
+        'dark-surface-container': '#1F1F1F',
+        'dark-on-surface-container': '#F5F5F5',
+        'dark-outline': '#F5F5F5',
+        'dark-muted': '#B8B8B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'sheet': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .nb-shadow { box-shadow: 4px 4px 0px #111111; }
+    .nb-shadow-sm { box-shadow: 2px 2px 0px #111111; }
+    .nb-press:active { transform: translate(2px, 2px); box-shadow: none; }
+    .tile-pill {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1.5px solid #111111;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #111111;
+    }
+    .tile-label {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #111111;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex justify-center">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-surface flex flex-col pb-[112px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header (left title only, right empty) -->
+    <header class="px-lg pt-xl pb-md flex items-center">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Lainnya</h1>
+    </header>
+
+    <main class="px-lg flex-1 flex flex-col">
+      <!-- 3-Column Rounded Card Tile Grid (4 full rows x 3 columns = 12 equal tiles) -->
+      <section aria-label="Menu lainnya" class="grid grid-cols-3 gap-sm">
+
+        <!-- Row 1, Tile 1: Riwayat Transaksi -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="w-10 h-10 bg-primary border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Riwayat Transaksi</span>
+        </button>
+
+        <!-- Row 1, Tile 2: Kelola Kategori -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="w-10 h-10 bg-secondary border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5" fill="#FFD93D"></rect>
+            </svg>
+          </span>
+          <span class="tile-label">Kelola Kategori</span>
+        </button>
+
+        <!-- Row 1, Tile 3: Target Nabung -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="tile-pill bg-light-surface">Segera</span>
+          <span class="w-10 h-10 bg-income border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" fill="#FFFFFF"></circle>
+              <circle cx="12" cy="12" r="5" fill="#FFD93D"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="#111111"></circle>
+            </svg>
+          </span>
+          <span class="tile-label">Target Nabung</span>
+        </button>
+
+        <!-- Row 2, Tile 4: Backup JSON -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="tile-pill bg-light-surface">25 Des</span>
+          <span class="w-10 h-10 bg-transfer border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#FFFFFF"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M12 18v-6"></path>
+              <path d="M9.5 15.5L12 18l2.5-2.5"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Backup JSON</span>
+        </button>
+
+        <!-- Row 2, Tile 5: Impor JSON -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="w-10 h-10 bg-income border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#FFFFFF"></path>
+              <path d="M14 2v6h6"></path>
+              <path d="M12 12v6"></path>
+              <path d="M9.5 14.5L12 12l2.5 2.5"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Impor JSON</span>
+        </button>
+
+        <!-- Row 2, Tile 6: Ekspor CSV -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="w-10 h-10 bg-primary border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2" fill="#FFFFFF"></rect>
+              <path d="M3 10h18M9 4v16M15 10v10"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Ekspor CSV</span>
+        </button>
+
+        <!-- Row 3, Tile 7: Anggaran -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="tile-pill bg-light-surface">Segera</span>
+          <span class="w-10 h-10 bg-expense border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" fill="#FFFFFF"></path>
+              <path d="M4.93 19.07a10 10 0 1 1 14.14 0"></path>
+              <path d="M12 12l4-4"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Anggaran</span>
+        </button>
+
+        <!-- Row 3, Tile 8: Transaksi Rutin -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="tile-pill bg-light-surface">Segera</span>
+          <span class="w-10 h-10 bg-transfer border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 2l4 4-4 4"></path>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <path d="M7 22l-4-4 4-4"></path>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Transaksi Rutin</span>
+        </button>
+
+        <!-- Row 3, Tile 9: Mode -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="tile-pill bg-primary">Terang</span>
+          <span class="w-10 h-10 bg-primary border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" fill="#FFFFFF"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Mode</span>
+        </button>
+
+        <!-- Row 4, Tile 10: Pengingat -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="tile-pill bg-light-surface">Segera</span>
+          <span class="w-10 h-10 bg-secondary border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="#FFFFFF"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Pengingat</span>
+        </button>
+
+        <!-- Row 4, Tile 11: Pengaturan -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="w-10 h-10 bg-light-surface border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" fill="#FFD93D"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </span>
+          <span class="tile-label">Pengaturan</span>
+        </button>
+
+        <!-- Row 4, Tile 12: Widget -->
+        <button type="button" class="relative min-h-[116px] bg-light-surface-container border-[3px] border-light-outline rounded p-sm nb-shadow-sm nb-press flex flex-col items-center justify-center text-center gap-sm transition-transform duration-press ease-press">
+          <span class="w-10 h-10 bg-income border-[2px] border-light-outline rounded-sm inline-flex items-center justify-center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="8" rx="1.5" fill="#FFD93D"></rect>
+              <rect x="3" y="15" width="8" height="5" rx="1.5" fill="#FF6B6B"></rect>
+              <rect x="13" y="15" width="8" height="5" rx="1.5" fill="#FFFFFF"></rect>
+            </svg>
+          </span>
+          <span class="tile-label">Widget</span>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (5-slot: Beranda, Dompet, center '+', Rekap, Lainnya ACTIVE) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-light-surface border-t-[3px] border-light-outline px-sm py-sm flex items-center justify-around z-30">
+      <a href="#beranda" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-on-surface">
+        <span class="px-md py-xs inline-flex items-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Beranda</span>
+      </a>
+
+      <a href="#dompet" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-on-surface">
+        <span class="px-md py-xs inline-flex items-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="14" rx="3"></rect>
+            <path d="M16 13h4"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Dompet</span>
+      </a>
+
+      <button type="button" aria-label="Catat Transaksi" class="w-[56px] h-[56px] -mt-[28px] bg-primary text-on-primary border-[3px] border-light-outline rounded-full nb-shadow nb-press flex items-center justify-center shrink-0 transition-transform duration-press ease-press">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"></path>
+        </svg>
+      </button>
+
+      <a href="#rekap" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs text-light-on-surface">
+        <span class="px-md py-xs inline-flex items-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Rekap</span>
+      </a>
+
+      <a href="#lainnya" aria-current="page" class="min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-xs">
+        <span class="bg-primary text-on-primary border-[2px] border-light-outline rounded-pill px-md py-xs inline-flex items-center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.5" fill="#111111"></circle>
+            <circle cx="12" cy="12" r="1.5" fill="#111111"></circle>
+            <circle cx="19" cy="12" r="1.5" fill="#111111"></circle>
+          </svg>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Lainnya</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>
