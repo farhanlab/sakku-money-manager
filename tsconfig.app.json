@@ -11,5 +11,15 @@
     "checkJs": true,
     "moduleDetection": "force"
   },
-  "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte"]
+  "include": [
+    "app/**/*.ts",
+    "app/**/*.js",
+    "app/**/*.svelte",
+    "core/**/*.ts",
+    "core/**/*.js",
+    "core/**/*.svelte",
+    "feature/**/*.ts",
+    "feature/**/*.js",
+    "feature/**/*.svelte"
+  ]
 }

@@ -12,7 +12,11 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.{test,spec}.{js,ts}'],
+    include: [
+      'app/**/*.{test,spec}.{js,ts}',
+      'core/**/*.{test,spec}.{js,ts}',
+      'feature/**/*.{test,spec}.{js,ts}',
+    ],
     restoreMocks: true,
   },
 });

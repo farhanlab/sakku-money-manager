@@ -13,10 +13,10 @@ Dokumen ini menjelaskan struktur proyek, batas modul, dan alur data Sakku. Acuan
 ## Alur data
 
 ```text
-Svelte UI (src/app, src/features, src/components)
+Svelte UI (app/, feature/*, core/ui)
         │
         ▼
-src/services/api (Tauri invoke / mock API browser)
+core/data/api (Tauri invoke / mock API browser)
         │
         ▼
 Rust commands (src-tauri/src/commands.rs)
@@ -30,30 +30,47 @@ storage.rs ──► sakku.json + sakku.json.bak (simpan atomik)
 Widget Android (Kotlin) ──JNI──► jni_bridge.rs ──► core_state.rs ──► ledger/storage
 ```
 
-Di browser/desktop preview, `src/services/api` memakai mock API dengan `localStorage`; di aplikasi Tauri/Android, jalur yang sama memanggil Rust core.
+Di browser/desktop preview, `core/data/api` memakai mock API dengan `localStorage`; di aplikasi Tauri/Android, jalur yang sama memanggil Rust core.
 
 ## Struktur folder yang dilacak Git
 
-Struktur file source, dokumentasi, dan aset di folder lokal sama dengan yang ada di GitHub.
+Struktur file source, dokumentasi, dan aset di folder lokal sama dengan yang ada di GitHub. Frontend memakai pola boilerplate mobile app: `app/` (entry point & shell), `core/` (modul bersama), `feature/` (fitur), `src-tauri/` (Rust + shell Tauri + Android).
 
 ```text
 .github/                  CI (npm run verify + cargo test) dan template PR
 .cargo/                   konfigurasi linker host Windows GNU
+app/                      Entry point & shell aplikasi Svelte
+  App.svelte, App.test.ts, main.ts, app.css
+  dev/                    halaman komponen (#komponen)
+  navigation/             BottomNav, BackButton, SubpageHeader, SubpageLayout, routes
+  theme/                  theme.ts
+core/
+  ui/                     komponen UI reusable
+    stickers/             stiker SVG
+  icons.ts                ikon SVG untuk core/ui/Icon.svelte
+  domain/                 tipe kontrak API + helper murni lintas fitur (format, local-date,
+                          keypad, recap, tone, transaction-display, wallet-presets)
+  data/
+    api/                  facade API, adaptor Tauri, mock API + tests
+    native-files.ts       jembatan SAF Android + fallback browser
+    download.ts           fallback unduhan web
+  state/                  app-state.svelte.ts (+ test)
+feature/
+  dashboard/              Beranda
+  wallet/                 Dompet + sheet dompet
+  transaction/            TransactionSheet, Riwayat, row/filter transaksi
+  report/                 Rekap, chart SVG murni, proporsi kategori
+  category/               Kelola Kategori + sheet kategori
+  settings/               Pengaturan + sheet reset/restore
+  onboarding/             Onboarding awal
+  more/                   Lainnya + grid tile + konfigurasi tile
+  widget/                 Pratinjau widget 4x2
 design/                   DESIGN.md + referensi HTML/PNG historis
 docs/
   ARCHITECTURE.md         dokumen ini
   PRD.md                  kebutuhan fitur, alur, skema data, milestone
   preview/                screenshot UI & widget untuk README
 public/                   ikon & manifest web
-src/                      frontend Svelte 5 + TypeScript (feature-first)
-  app/                    shell, navigation, theme
-  features/               layar per fitur + komponen khusus fitur
-  components/             komponen UI & stiker bersama
-  store/                  state aplikasi (app-state.svelte.ts)
-  services/               API Tauri/mock, native file, fallback download
-  utils/                  helper murni (format, tanggal, chart, keypad, dll.)
-  constants/              ikon & konfigurasi tile
-  dev/                    halaman komponen (#komponen)
 src-tauri/                Rust core + shell Tauri 2 + proyek Android
   src/
     domain/               model, error, settings, history, recap, widget
@@ -87,25 +104,27 @@ APK rilis dibangun dari `src-tauri/gen/android/app/build/outputs/apk/universal/r
 
 ## Frontend
 
-- **Shell** (`src/app`): `App.svelte`, navigasi `BottomNav`, sub-halaman `SubpageLayout`/`SubpageHeader`, routing hash (`routes.ts`), dan tema.
-- **Fitur** (`src/features/*`): setiap layar memiliki komponen khusus fitur di dalam foldernya; komponen lintas fitur hanya di `src/components`.
-- **Layanan** (`src/services`): `api/` menyatukan tipe, adapter Tauri, dan mock API; `native-files.ts` menjembatani SAF Android dan fallback browser.
-- **Store** (`src/store/app-state.svelte.ts`): state global, toast, tema, privasi, dan aksi yang memanggil API.
+- **App shell** (`app/`): `App.svelte`, `main.ts`, `app.css`, routing hash (`navigation/routes.ts`), `BottomNav`, sub-halaman `SubpageLayout`/`SubpageHeader`, tema (`theme/`), dan halaman dev (`dev/`).
+- **Core UI** (`core/ui/`): komponen presentasional reusable (`Button`, `Card`, `Chip`, `Sheet`, `TextField`, `Icon`, dll.) dan stiker SVG.
+- **Core domain** (`core/domain/`): tipe kontrak publik API (`types.ts`) dan helper murni yang dipakai lintas fitur (`format`, `local-date`, `keypad`, `recap`, `tone`, `transaction-display`, `wallet-presets`).
+- **Core data** (`core/data/`): `api/` menyatukan tipe, adaptor Tauri, dan mock API; `native-files.ts` menjembatani SAF Android dan fallback browser; `download.ts` menangani fallback unduhan web.
+- **Core state** (`core/state/app-state.svelte.ts`): state global, toast, tema, privasi, dan aksi yang memanggil API.
+- **Feature** (`feature/*`): setiap fitur memiliki layar dan komponen khusus fiturnya sendiri; fitur tidak saling mengimpor komponen internal secara langsung, tetapi memakai `core/*`.
 - **UI** tidak menghitung saldo akhir atau menulis storage.
 
 ## Core Rust
 
-- **`domain/`** memuat model data, error, settings, history, recap, dan snapshot widget.
-- **`ledger/`** berisi aturan bisnis: saldo, validasi & mutasi transaksi, dompet, kategori, pengaturan, dan rekap (`recap/{mod,date,buckets,pie}.rs`).
-- **`backup/`** menangani validasi file cadangan serta ekspor/impor JSON dan CSV.
+- **`src-tauri/src/domain/`** memuat model data, error, settings, history, recap, dan snapshot widget.
+- **`src-tauri/src/ledger/`** berisi aturan bisnis: saldo, validasi & mutasi transaksi, dompet, kategori, pengaturan, dan rekap (`recap/{mod,date,buckets,pie}.rs`).
+- **`src-tauri/src/backup/`** menangani validasi file cadangan serta ekspor/impor JSON dan CSV.
 - **`commands.rs`** adalah batas Tauri; **`core_state.rs`** menyatukan state untuk Tauri dan JNI; **`storage.rs`** menulis `sakku.json` secara atomik dan menjaga `.bak`.
 - **`widget.rs`** menyiapkan snapshot dan format nominal widget; **`jni_bridge.rs`** melayani panggilan dari Kotlin.
 
 ## Android dan widget
 
-- Proyek Android berada di `src-tauri/gen/android/` sesuai konvensi Tauri 2.
+- Proyek Android berada di `src-tauri/gen/android/` sesuai konvensi Tauri 2; Rust dan Android tetap di `src-tauri/` agar kontrak build Tauri/JNI tidak berubah.
 - File generated Tauri (`generated/`, `tauri.settings.gradle`, `tauri.build.gradle.kts`, `tauri.properties`, `buildSrc/`, skrip Gradle root) jangan diedit manual.
-- Kode hand-written ada di `app/src/main/java/com/sakku/app/` (`MainActivity.kt`, `SakkuFileBridge.kt`, `widget/**`) dan resource kustom di `app/src/main/res/`.
+- Kode hand-written ada di `src-tauri/gen/android/app/src/main/java/com/sakku/app/` (`MainActivity.kt`, `SakkuFileBridge.kt`, `widget/**`) dan resource kustom di `app/src/main/res/`.
 - Widget hanya satu provider: `SakkuMediumWidgetProvider` (4x2 wide). Render memakai Bitmap Canvas per komponen di `widget/render/`, warna aksen dipusatkan di `WidgetPalette.kt`.
 - Privasi widget tersimpan terpisah di SharedPreferences `sakku_widget_prefs` (`widget_privacy_hidden`, default `true`); toggle lewat tap kartu kuning (`WidgetPrivacyReceiver`, debounce 350ms).
 - Popup `WidgetEntryActivity` menulis transaksi lewat JNI `WidgetNative` ke Rust core yang sama.

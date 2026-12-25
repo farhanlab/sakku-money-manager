@@ -76,53 +76,51 @@ Widget 4×2 wide ultra-minimal: kartu kuning **Total Saldo**, tombol **- Pengelu
 
 ## Struktur folder
 
-Repo memakai layout boilerplate mobile app Tauri 2 yang feature-first dan minimal: shell serta navigasi di `src/app/`, layar per fitur di `src/features/`, komponen bersama di `src/components/`, state di `src/store/`, akses API/native di `src/services/`, helper murni di `src/utils/`, data konstan di `src/constants/`, dan halaman dev di `src/dev/`. Core Rust serta widget Android Kotlin berada di `src-tauri/`.
+Repo memakai layout boilerplate mobile app Tauri 2 yang minimal: `app/` untuk entry point dan shell Svelte (navigasi, tema, halaman dev), `core/{ui,domain,data,state}` untuk komponen reusable, model & helper murni, akses API/native, dan state, `feature/*` untuk layar per fitur beserta komponennya, serta `src-tauri/` untuk Rust core, shell Tauri, dan proyek Android Kotlin.
 
 ```text
 .github/                      CI (npm run verify + cargo test) dan template PR
 .cargo/                       konfigurasi linker host Windows GNU
-design/                       DESIGN.md + referensi historis: atur, beranda, beranda-gelap,
-                              catat-transaksi, dompet, lainnya, rekap, riwayat
-docs/
-  ARCHITECTURE.md             arsitektur, alur data, batas modul, generated vs tracked
-  PRD.md                      PRD fitur & skema
-  preview/                    screenshot UI & widget untuk README
-public/                       ikon & manifest web
-src/
-  app/                        Shell aplikasi
-    App.svelte, App.test.ts
-    main.ts, app.css
-    navigation/               BottomNav, BackButton, SubpageHeader, SubpageLayout, routes
-    theme/                    theme.ts
-  features/                   Layar per fitur + komponen khusus fitur
-    beranda/                  Beranda.svelte
-    dompet/                   Dompet.svelte + components/ (WalletSheet, DeleteWalletSheet,
-                              AdjustBalanceSheet)
-    riwayat/                  Riwayat.svelte + components/ (FilterSheet, HistoryRow)
-    transaksi/                TransactionSheet, TransactionRow, TransactionAmountHeader,
-                              TransactionWalletSection
-    kategori/                 Kategori.svelte + components/ (CategorySheet)
-    rekap/                    Rekap.svelte + components/ (RecapLineChart, RecapDonut)
-    lainnya/                  Lainnya.svelte + components/ (MenuTile)
-    pengaturan/               Pengaturan.svelte + components/ (DeleteAllSheet, RestoreSheet)
-    onboarding/               Onboarding.svelte
-    widget/                   WidgetPreview.svelte, WidgetMedium.svelte
-  components/                 Komponen UI lintas fitur
-    ui/                       Button, Card, Chip, Sheet, TextField, Icon, dll.
+app/                          Entry point & shell aplikasi Svelte
+  App.svelte, App.test.ts, main.ts, app.css
+  dev/                        KitPage.svelte (#komponen), Toggle.svelte
+  navigation/                 BottomNav, BackButton, SubpageHeader, SubpageLayout, routes
+  theme/                      theme.ts
+core/
+  ui/                         Komponen UI reusable: Button, Card, Chip, Sheet, TextField, Icon, dll.
     stickers/                 SakkuLogo, sunglasses, category/wallet sticker
-  store/                      app-state.svelte.ts (+ test)
-  services/                   Integrasi dengan luar UI
-    api/                      index.ts, types.ts, tauri.ts
+  icons.ts                    ikon SVG (dipakai core/ui/Icon.svelte)
+  domain/                     Tipe kontrak API + helper murni: format, local-date, keypad,
+                              recap, tone, transaction-display, wallet-presets
+  data/                       Integrasi data & native
+    api/                      index.ts, tauri.ts
       mock/                   commands/{transactions,wallets,categories,settings,backup,recap,widget,dev}.ts,
                               storage, seed, ledger, recap, snapshot, backup, ids, utils, index
       tests/                  transactions, wallets, categories, backup-csv, recap, widget,
                               performance, helpers
     native-files.ts           Jembatan SAF Android + fallback browser
     download.ts               Fallback unduhan web
-  utils/                      Helper murni: format, local-date, chart, keypad, recap, tone,
-                              transaction-display, wallet-presets
-  constants/                  icons.ts, lainnya-tiles.ts
-  dev/                        KitPage.svelte (#komponen), Toggle.svelte
+  state/                      app-state.svelte.ts (+ test)
+feature/                      Layar per fitur + komponen khusus fitur
+  dashboard/                  Beranda.svelte
+  wallet/                     Dompet.svelte + components/ (WalletSheet, DeleteWalletSheet,
+                              AdjustBalanceSheet)
+  transaction/                TransactionSheet.svelte, Riwayat.svelte + components/ (TransactionRow,
+                              TransactionAmountHeader, TransactionWalletSection, FilterSheet,
+                              HistoryRow)
+  report/                     Rekap.svelte + chart.ts + components/ (RecapLineChart, RecapDonut)
+  category/                   Kategori.svelte + components/ (CategorySheet)
+  settings/                   Pengaturan.svelte + components/ (DeleteAllSheet, RestoreSheet)
+  onboarding/                 Onboarding.svelte
+  more/                       Lainnya.svelte + tiles.ts + components/ (MenuTile)
+  widget/                     WidgetPreview.svelte, WidgetMedium.svelte
+public/                       ikon & manifest web
+design/                       DESIGN.md + referensi historis: atur, beranda, beranda-gelap,
+                              catat-transaksi, dompet, lainnya, rekap, riwayat
+docs/
+  ARCHITECTURE.md             arsitektur, alur data, batas modul, generated vs tracked
+  PRD.md                      PRD fitur & skema
+  preview/                    screenshot UI & widget untuk README
 src-tauri/
   src/
     lib.rs, main.rs, commands.rs, core_state.rs, storage.rs, widget.rs, jni_bridge.rs
@@ -182,7 +180,7 @@ npm run android:apk
 Hasil build:
 
 - Output Gradle: `src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk` (artefak lokal, di-gitignore).
-- Build rilis ditandatangani skema APK Signature v2 dan **tidak meminta izin `INTERNET`** (hanya izin internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). Izin `INTERNET` hanya ada di `src/debug/AndroidManifest.xml` untuk dev server Vite.
+- Build rilis ditandatangani skema APK Signature v2 dan **tidak meminta izin `INTERNET`** (hanya izin internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). Izin `INTERNET` hanya ada di `src-tauri/gen/android/app/src/debug/AndroidManifest.xml` untuk dev server Vite.
 
 ### Rilis
 

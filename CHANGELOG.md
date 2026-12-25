@@ -17,7 +17,7 @@ Semua perubahan penting proyek dicatat di file ini. Format mengikuti [Keep a Cha
 
 ### Changed
 
-- Struktur frontend dirapikan menjadi feature-first di `src/app`, `src/features`, `src/components`, `src/store`, `src/services`, `src/utils`, `src/constants`, dan `src/dev`.
+- Struktur frontend dirapikan mengikuti pola boilerplate mobile app: `app/` (shell & entry point), `core/{ui,domain,data,state}`, dan `feature/*` (dashboard, wallet, transaction, report, category, settings, onboarding, more, widget).
 - Modul Rust dipecah menjadi `domain`, `ledger`, `backup`, dan `tests` dengan kontrak publik tetap.
 - Konstanta warna aksen widget Android dipusatkan di `WidgetPalette`.
 

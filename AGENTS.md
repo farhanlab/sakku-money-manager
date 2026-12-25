@@ -3,7 +3,7 @@
 ## Stack & sumber kebenaran
 
 - Stack: Tauri 2, Rust (`serde`, `serde_json`, `uuid`, `chrono`, `thiserror`, `csv`), Svelte 5, TypeScript, Tailwind CSS 4, Kotlin Android.
-- Struktur frontend: `src/app` (shell, navigation, theme), `src/features/*` (layar per fitur + komponen fitur), `src/components` (UI/stiker bersama), `src/store`, `src/services` (API/mock/native/fallback), `src/utils`, `src/constants`, `src/dev` (#komponen). Core Rust di `src-tauri/src`; Kotlin Android di `src-tauri/gen/android/app/src/main/java/com/sakku/app`.
+- Struktur frontend: `app/` (entry point, shell, navigation, theme, dev), `core/ui` (komponen UI, stiker, ikon), `core/domain` (tipe kontrak & helper murni), `core/data` (API Tauri/mock, native file, download), `core/state` (app-state), `feature/*` (layar per fitur + komponen fitur: dashboard, wallet, transaction, report, category, settings, onboarding, more, widget). Core Rust di `src-tauri/src`; Kotlin Android di `src-tauri/gen/android/app/src/main/java/com/sakku/app`.
 - Acuan arsitektur: `docs/ARCHITECTURE.md`. Acuan fitur & skema: `docs/PRD.md`. Acuan token/status desain: `design/DESIGN.md`; screenshot final build terbaru di `docs/preview/`, kode HTML referensi historis di `design/` (dikecualikan dari statistik bahasa lewat `.gitattributes`).
 - Aplikasi 100% offline: tanpa request jaringan dan tanpa izin `INTERNET` di build rilis.
 
