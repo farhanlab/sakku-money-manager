@@ -1,0 +1,5 @@
+# Referensi desain statis tidak dihitung sebagai bahasa aplikasi di GitHub
+design/**/*.html linguist-documentation
+
+# Entry Vite (mount aplikasi) tidak dihitung sebagai bahasa
+index.html linguist-detectable=false

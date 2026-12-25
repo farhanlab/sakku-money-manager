@@ -96,7 +96,7 @@ src-tauri/
 docs/sakku-PRD.md           PRD fitur & skema
 docs/preview/               screenshot UI & widget final untuk README
 design/DESIGN.md            token visual + status referensi desain
-design/                     aset referensi visual (lihat status di DESIGN.md)
+design/                     kode HTML referensi historis (screenshot ada di docs/preview/)
 public/                     ikon & manifest web
 release/                    APK rilis + checksum
 ```
@@ -194,7 +194,7 @@ Di Windows dengan toolchain GNU, `.cargo/config.toml` menambahkan `-Wl,--exclude
 ## Dokumentasi terkait
 
 - [PRD](docs/sakku-PRD.md) — fitur, alur, arsitektur, skema `sakku.json`, milestone.
-- [Design reference](design/DESIGN.md) — token visual, aturan layout, status folder `design/`.
+- [Design reference](design/DESIGN.md) — token visual, aturan layout, pemetaan kode HTML referensi ke screenshot `docs/preview/`.
 - [AGENTS.md](AGENTS.md) — aturan engineering & invariant proyek.
 
 ## Lisensi

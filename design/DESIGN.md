@@ -1,8 +1,9 @@
 # Sakku — Design Reference
 
-Dokumen ini merangkum token visual dan status aset referensi di folder `design/`.
+Dokumen ini merangkum token visual dan status referensi desain. Screenshot final UI
+dan widget ada di `docs/preview/`; kode HTML referensi historis ada di `design/`.
 Implementasi kode (`src/app.css`, komponen Svelte, dan widget Kotlin) adalah sumber
-kebenaran akhir bila ada perbedaan dengan file HTML/PNG lama.
+kebenaran akhir bila ada perbedaan dengan file HTML referensi.
 
 ## Keputusan desain aktif
 
@@ -77,17 +78,23 @@ Widget final adalah **4×2 wide ultra-minimal** (satu-satunya provider):
 - Ukuran bitmap mengikuti slot sebenarnya (`OPTION_APPWIDGET_SIZES` atau
   `MIN_WIDTH × MAX_HEIGHT` portrait / `MAX_WIDTH × MIN_HEIGHT` landscape).
 
-## Status folder referensi
+## Struktur referensi desain
 
-| Folder | Status | Catatan |
+Screenshot final UI dan widget ada di `docs/preview/` dan ditampilkan di README.
+Kode HTML di `design/` dipertahankan sebagai referensi historis komposisi; teks dan
+token mengikuti implementasi terbaru. Folder bernomor, folder grid graph-paper, dan
+iterasi widget lama sudah dihapus.
+
+| Folder | Kode HTML | Screenshot final |
 |---|---|---|
-| `01_onboarding` | Referensi aktif (historis) | Gunakan struktur/komposisi; teks dan token ikuti kode terbaru. |
-| `02_beranda_tersembunyi_default`, `03_beranda_terbuka`, `10_beranda_dark_mode_variant` | Referensi aktif (historis) | Jangan salin grid/istilah lama; kanvas final solid flat. |
-| `04_catat_transaksi_bottom_sheet`, `05_riwayat`, `06_dompet`, `07_pengaturan_atur`, `09_empty_state_belum_ada_transaksi` | Referensi aktif (historis) | Gunakan hierarki dan komponen; teks mengikuti istilah terbaru. |
-| `08_widget_homescreen_android` | **Usang/arsip** | Widget iterasi lama (bukan 4×2 ultra-minimal final). Jangan dijadikan acuan. |
-| `12_beranda_graph_paper_grid` | **Usang/arsip** | Tekstur grid sudah dihapus dari seluruh UI. |
-| `13_widget_4x2_graph_paper_grid` | **Usang/arsip** | Iterasi grid/preset/Sumber lama; widget final ada di kode Kotlin dan `SakkuWidgetRenderer`. |
-| `terbaru widget` | Referensi komposisi terbaru (sebagian termuat) | Acuan kartu kuning + dua tombol; abaikan grid dan label lama di HTML; kode final memakai latar solid dan label `- Pengeluaran` / `+ Pemasukan`. |
+| `beranda` | `code.html` | `docs/preview/beranda.png` |
+| `riwayat` | `code.html` | `docs/preview/riwayat.png` |
+| `catat-transaksi` | `code.html` | `docs/preview/catat-transaksi.png` |
+| `dompet` | `code.html` | `docs/preview/dompet.png` |
+| `atur` | `code.html` | `docs/preview/atur.png` |
+| `beranda-gelap` | `code.html` | `docs/preview/beranda-gelap.png` |
+| Widget 4×2 | implementasi Kotlin + `WidgetMedium.svelte` | `docs/preview/widget-showcase.png` |
 
-Folder `design/` dipertahankan sebagai arsip referensi; jangan dihapus permanen tanpa
-keputusan pemilik proyek. Jangan menyalin HTML Stitch mentah ke komponen produksi.
+Kode HTML di `design/` ditandai `linguist-documentation` di `.gitattributes` agar tidak
+dihitung dalam statistik bahasa GitHub. Folder `design/` tetap bagian dari proyek dan
+repo; jangan menyalin HTML Stitch mentah ke komponen produksi.

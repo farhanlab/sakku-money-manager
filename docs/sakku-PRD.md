@@ -311,7 +311,7 @@ Ciri utamanya garis hitam tebal, bayangan padat tanpa blur, warna flat yang nabr
 | Radius | 12 px kartu/tombol, 16 dp bingkai widget, 999 px chip |
 | Latar & margin app | Tanpa latar grid/tekstur graph-paper di semua UI; latar halaman solid mengikuti tema. Margin halaman seragam 16px atas/bawah/kiri/kanan, header layar tinggi konsisten 80px (16px + 48px + 16px) dengan judul rata atas, konten `gap-lg` 16px, kartu `p-lg` |
 | Bingkai widget 4×2 | Bingkai luar satu bitmap solid tanpa grid: radius 16dp, border 3dp, hard shadow 4dp di dalam bitmap; kartu hero kuning & tombol solid; tema mengikuti `settings.theme` (Light/Dark/System) |
-| Acuan desain | `design/terbaru widget` (referensi komposisi) dan `design/DESIGN.md` (token + status folder `design/`); latar final solid tanpa grid |
+| Acuan desain | `docs/preview/` (screenshot final UI & widget) dan `design/DESIGN.md` (token + pemetaan kode HTML referensi historis); latar final solid tanpa grid |
 | Font judul dan angka | Space Grotesk 700 |
 | Font isi | Plus Jakarta Sans 500 |
 
