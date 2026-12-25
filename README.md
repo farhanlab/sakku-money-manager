@@ -173,8 +173,6 @@ Di Windows dengan toolchain GNU, `.cargo/config.toml` menambahkan `-Wl,--exclude
 - [Design reference](design/DESIGN.md) — token visual, aturan layout, status folder `design/`.
 - [AGENTS.md](AGENTS.md) — aturan engineering & invariant proyek.
 
-Catatan: build rilis belum diuji di HP fisik/emulator karena tidak ada perangkat yang terhubung di lingkungan ini.
-
 ## Lisensi
 
 Proyek ini dilisensikan di bawah [MIT License](LICENSE) © 2026 Muhammad Farhan Nurkhaeri.
