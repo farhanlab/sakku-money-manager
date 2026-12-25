@@ -11,10 +11,12 @@ kebenaran akhir bila ada perbedaan dengan file HTML/PNG lama.
 - Gaya **Neo Brutalism**: border tebal, hard shadow tanpa blur, warna flat, angka besar.
 - Semua teks di atas warna aksen (`#FFD93D`, `#6BE585`, `#FF6B6B`, `#6CB4FF`, `#B892FF`)
   wajib `#111111`.
-- Tidak ada gradien dekoratif, glassmorphism, blurred shadow, chart, login, atau PIN.
+- Tidak ada gradien dekoratif, glassmorphism, blurred shadow, login, atau PIN. Chart
+  pada layar Rekap memakai SVG murni di Svelte (tanpa library chart eksternal).
 - Margin halaman aplikasi seragam **16px** atas/bawah/kiri/kanan. Header layar memakai
-  tinggi konsisten **80px** (16px + baris konten 48px + 16px), judul rata atas,
-  konten memakai `gap-lg` 16px dan kartu `p-lg`.
+  tinggi konsisten **80px** (16px + baris konten 48px + 16px), judul rata atas;
+  sub-halaman memakai `SubpageHeader` bersama (`items-center`, tombol kembali 48px,
+  judul seragam), konten memakai `gap-lg` 16px dan kartu `p-lg`.
 
 ## Token warna
 
@@ -46,14 +48,25 @@ Teks di atas semua warna aksen selalu `#111111` pada kedua tema.
 - **Beranda:** kartu total kuning (tap toggle privasi aplikasi; ikon kacamata stiker
   saat tersembunyi), daftar dompet horizontal, ringkasan pemasukan/pengeluaran bulan
   ini, 5 transaksi terakhir.
-- **Riwayat, Dompet, Atur, Kategori, Onboarding:** header rata atas 80px, konten
-  solid flat, kartu `p-lg`, tidak ada background grid.
+- **Tab utama:** `Beranda`, `Dompet`, FAB `+`, `Rekap`, `Lainnya`.
+- **Sub-halaman:** `Riwayat Transaksi`, `Kategori`, `Pengaturan`, `Widget`, dan
+  `Onboarding` memakai header 80px, konten solid flat, kartu `p-lg`, tanpa background
+  grid. Sub-halaman non-onboarding memakai `SubpageLayout`/`SubpageHeader`.
+- **Rekap:** filter mode (`Pengeluaran`/`Pemasukan`/`Keduanya`) dan periode
+  (`Hari`/`Minggu`/`Bulan`/`Custom` maks 186 hari), kartu ringkasan, line chart dan
+  donut SVG murni, empty state, serta Half Privacy global `Rp ••••••`.
+- **Lainnya:** grid 4×3 berisi 12 tile (Riwayat Transaksi, Kelola Kategori, Target
+  Nabung, Anggaran, Transaksi Rutin, Mode, Backup JSON, Impor JSON, Ekspor CSV,
+  Pengingat, Widget, Pengaturan; tile roadmap memakai pill `Segera`).
+- **Pengaturan:** `Awal Minggu`, `Penyimpanan Lokal`, `Tentang Sakku` (+ `Versi
+  1.0.0`), dan `Reset Data`.
 - **Bottom sheet:** panel solid `bg-surface`, border tebal, handle di atas, padding
   luar 16px, tombol tutup 48dp.
 - **Bottom nav:** bar solid dengan tombol `+` kuning terangkat; margin luar 16px.
 - **Istilah UI:** `Pengeluaran`, `Pemasukan`, `Transfer`; tidak ada pilihan
-  `Penyesuaian` di tab/filter/menu. Record lama `Adjustment` tetap dibaca core sebagai
-  `Koreksi Saldo` (kompatibilitas data).
+  `Penyesuaian` di tab/filter/menu. Pengecualian: tab mini proporsi kategori di Rekap
+  memakai `Kategori Keluar` / `Kategori Masuk`. Record lama `Adjustment` tetap dibaca
+  core sebagai `Koreksi Saldo` (kompatibilitas data).
 
 ## Widget Android final
 
@@ -69,7 +82,7 @@ Widget final adalah **4×2 wide ultra-minimal** (satu-satunya provider):
   panjang dikompres horizontal agar tetap 1 baris.
 - Privasi widget disimpan terpisah di SharedPreferences `sakku_widget_prefs`
   (`widget_privacy_hidden`, default tersembunyi), tidak mengikuti `privacy_mode`
-  aplikasi. Saat tersembunyi tampil `Rp ••••••••` + kacamata; nominal asli tidak
+  aplikasi. Saat tersembunyi tampil `Rp ••••••` + kacamata; nominal asli tidak
   dikirim ke renderer/`contentDescription`/log.
 - Tap tombol membuka popup native `WidgetEntryActivity` (tab Pengeluaran/Pemasukan,
   keypad + `000`, dompet, kategori, catatan maks 200, banner saldo minus, simpan
@@ -81,13 +94,10 @@ Widget final adalah **4×2 wide ultra-minimal** (satu-satunya provider):
 
 | Folder | Status | Catatan |
 |---|---|---|
-| `01_onboarding` | Referensi aktif (historis) | Gunakan struktur/komposisi; teks dan token ikuti kode terbaru. |
-| `02_beranda_tersembunyi_default`, `03_beranda_terbuka`, `10_beranda_dark_mode_variant` | Referensi aktif (historis) | Jangan salin grid/istilah lama; kanvas final solid flat. |
-| `04_catat_transaksi_bottom_sheet`, `05_riwayat`, `06_dompet`, `07_pengaturan_atur`, `09_empty_state_belum_ada_transaksi` | Referensi aktif (historis) | Gunakan hierarki dan komponen; teks mengikuti istilah terbaru. |
-| `08_widget_homescreen_android` | **Usang/arsip** | Widget iterasi lama (bukan 4×2 ultra-minimal final). Jangan dijadikan acuan. |
-| `12_beranda_graph_paper_grid` | **Usang/arsip** | Tekstur grid sudah dihapus dari seluruh UI. |
-| `13_widget_4x2_graph_paper_grid` | **Usang/arsip** | Iterasi grid/preset/Sumber lama; widget final ada di kode Kotlin dan `SakkuWidgetRenderer`. |
-| `terbaru widget` | Referensi komposisi terbaru (sebagian termuat) | Acuan kartu kuning + dua tombol; abaikan grid dan label lama di HTML; kode final memakai latar solid dan label `- Pengeluaran` / `+ Pemasukan`. |
+| `atur` | Referensi historis | Layar `Atur` lama; tidak dirutekan lagi pada aplikasi aktif. |
+| `beranda`, `beranda-gelap` | Referensi aktif (historis) | Jangan salin grid/istilah lama; kanvas final solid flat. |
+| `catat-transaksi`, `riwayat`, `dompet` | Referensi aktif (historis) | Gunakan hierarki dan komponen; teks mengikuti istilah terbaru. |
+| `lainnya`, `rekap` | Referensi aktif (baru) | Export desain tab `Lainnya` dan `Rekap` beserta `screen.png`; jangan diubah tanpa keputusan pemilik. |
 
 Folder `design/` dipertahankan sebagai arsip referensi; jangan dihapus permanen tanpa
 keputusan pemilik proyek. Jangan menyalin HTML Stitch mentah ke komponen produksi.

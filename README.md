@@ -37,10 +37,12 @@ Tampilan final Neo Brutalism solid flat dengan data contoh mode mock, tema teran
 | [![Beranda](docs/preview/beranda.png)](docs/preview/beranda.png) | [![Riwayat](docs/preview/riwayat.png)](docs/preview/riwayat.png) | [![Catat Transaksi](docs/preview/catat-transaksi.png)](docs/preview/catat-transaksi.png) |
 | Saldo, dompet, ringkasan bulan ini | Pencarian, filter, riwayat per hari | Bottom sheet Pengeluaran, Pemasukan, Transfer |
 
-| Dompet | Atur | Mode Gelap |
-| :---: | :---: | :---: |
-| [![Dompet](docs/preview/dompet.png)](docs/preview/dompet.png) | [![Atur](docs/preview/atur.png)](docs/preview/atur.png) | [![Mode Gelap](docs/preview/beranda-gelap.png)](docs/preview/beranda-gelap.png) |
-| Kelola dompet dan saldo awal | Preferensi, kategori, Data & Cadangan | Tema gelap dengan aksen yang sama |
+| Dompet | Mode Gelap |
+| :---: | :---: |
+| [![Dompet](docs/preview/dompet.png)](docs/preview/dompet.png) | [![Mode Gelap](docs/preview/beranda-gelap.png)](docs/preview/beranda-gelap.png) |
+| Kelola dompet dan saldo awal | Tema gelap dengan aksen yang sama |
+
+> Catatan: screenshot layar `Rekap`, `Lainnya`, dan `Pengaturan` akan diperbarui menyusul.
 
 ### Widget Android 4×2
 
@@ -50,12 +52,14 @@ Widget 4×2 wide ultra-minimal: kartu kuning **Total Saldo**, tombol **- Pengelu
 
 ## Fitur inti
 
-- Total saldo semua dompet aktif dengan mode Terbuka/Tersembunyi (privasi aplikasi).
+- Total saldo semua dompet aktif dengan mode Terbuka/Tersembunyi (privasi aplikasi di-toggle lewat tap kartu saldo).
 - Catat **Pengeluaran**, **Pemasukan**, **Transfer**, dan koreksi saldo lama (`Adjustment`) yang kompatibel dengan data lama.
 - Kelola dompet dan kategori (arsip otomatis bila sudah dipakai transaksi).
-- Riwayat per hari dengan filter jenis/dompet/kategori/tanggal, pencarian catatan, edit, hapus + Urungkan.
-- Data & Cadangan native Android: cadangan JSON, restore dengan validasi + konfirmasi, ekspor CSV, hapus semua data dengan konfirmasi ganda.
-- Widget homescreen Android 4x2 wide ultra-minimal dengan privasi widget terpisah dari aplikasi.
+- Riwayat per hari dengan filter jenis/dompet/kategori/tanggal, tombol filter ikon di kotak cari, pencarian catatan/kategori/dompet/nominal, edit, hapus + Urungkan.
+- Rekap otomatis dengan mode Pengeluaran/Pemasukan/Keduanya, periode Hari/Minggu/Bulan/Custom (maks 186 hari), ringkasan, chart SVG murni, dan proporsi kategori.
+- Tab Lainnya (grid 4×3) dengan Backup JSON, Impor JSON, Ekspor CSV, Mode, Widget, Pengaturan, serta tile roadmap `Segera`.
+- Pengaturan: Awal Minggu, Penyimpanan Lokal, Tentang Sakku (versi), dan Reset Data dengan konfirmasi ganda.
+- Widget homescreen Android 4x2 wide ultra-minimal dengan privasi widget terpisah dari aplikasi (`Rp ••••••` saat tersembunyi).
 
 ## Tech stack
 
@@ -72,33 +76,45 @@ Widget 4×2 wide ultra-minimal: kartu kuning **Total Saldo**, tombol **- Pengelu
 ```text
 src/
   App.svelte, main.ts, app.css
-  screens/                  Beranda, Riwayat, Dompet, Kategori, Atur, Onboarding, WidgetPreview
+  screens/                  Beranda, Dompet, Riwayat, Kategori, Lainnya, Rekap, Pengaturan,
+                            Onboarding, WidgetPreview
+  dev/                      KitPage.svelte (#komponen), Toggle.svelte
   components/
-    ui/, stickers/, layout/, transaction/, history/, wallet/, category/, settings/, widget/, kit/
+    ui/, stickers/, layout/, transaction/, history/, wallet/, category/, settings/,
+    recap/, lainnya/, widget/
   lib/
     api/
       index.ts, types.ts, tauri.ts
-      mock/                 storage, seed, ledger, snapshot, backup, ids, utils, index
+      tests/                transactions, wallets, categories, backup-csv, recap, widget,
+                            performance, helpers
+      mock/                 commands/{transactions,wallets,categories,settings,backup,recap,widget,dev}.ts,
+                            storage, seed, ledger, recap, snapshot, backup, ids, utils, index
     app-state.svelte.ts, format.ts, routes.ts, theme.ts, tone.ts, icons.ts,
-    keypad.ts, native-files.ts, download.ts, transaction-display.ts, wallet-presets.ts
+    keypad.ts, native-files.ts, download.ts, transaction-display.ts, wallet-presets.ts,
+    recap.ts, local-date.ts, chart.ts, lainnya-tiles.ts
 src-tauri/
   src/
-    lib.rs, main.rs, commands.rs, core_state.rs, domain.rs, storage.rs, widget.rs, jni_bridge.rs
-    ledger/                 mod, balance, transactions, wallets, categories, settings
+    lib.rs, main.rs, commands.rs, core_state.rs, storage.rs, widget.rs, jni_bridge.rs
+    domain/                 mod, error, models, settings, history, recap, widget
+    ledger/                 mod, balance, transactions/{mod,query,validation,mutations},
+                            wallets, categories, settings, recap/{mod,date,buckets,pie}
     backup/                 mod, parse, csv
-    tests/                  mod, ledger_tests, storage_tests, backup_tests, widget_tests
+    tests/                  mod, support, ledger_tests, storage_tests, backup_tests,
+                            widget_tests, recap_tests
   gen/android/app/src/main/
     java/com/sakku/app/     MainActivity.kt, SakkuFileBridge.kt
+      generated/            file generated Tauri (jangan diedit manual)
       widget/               SakkuWidget.kt, WidgetEntryActivity.kt, WidgetEntryUi.kt,
                             WidgetEntryStyle.kt, WidgetEntryModels.kt, WidgetNative.kt,
                             WidgetPrivacy.kt, WidgetMetrics.kt, render/*
     res/                    layout, font, values/dimens.xml, xml/appwidget info, mipmap
 docs/sakku-PRD.md           PRD fitur & skema
-docs/preview/               screenshot UI & widget final untuk README
+docs/preview/               screenshot UI & widget untuk README
 design/DESIGN.md            token visual + status referensi desain
-design/                     kode HTML referensi historis (screenshot ada di docs/preview/)
+design/                     referensi historis: atur, beranda, beranda-gelap, catat-transaksi,
+                            dompet, lainnya, rekap, riwayat
 public/                     ikon & manifest web
-release/                    APK rilis + checksum
+release/                    APK rilis lokal + checksum (gitignored, dibuat ulang terpisah)
 ```
 
 ## Menjalankan
@@ -123,10 +139,10 @@ Di browser, data contoh tersimpan di `localStorage`. Kit komponen ada di `http:/
 
 ## Android
 
-Prasyarat yang sudah dipasang di mesin ini:
+Prasyarat:
 
-- JDK 17: `C:\Users\Acer\Android\jdk-17.0.21.1+2` (`JAVA_HOME`)
-- Android SDK: `C:\Users\Acer\AppData\Local\Android\Sdk` (`ANDROID_HOME`), NDK `27.2.12479018` (`NDK_HOME`)
+- JDK 17 dengan `JAVA_HOME` mengarah ke instalasi JDK.
+- Android SDK dengan `ANDROID_HOME` (atau `ANDROID_SDK_ROOT`) mengarah ke SDK, dan `NDK_HOME` ke NDK `27.2.12479018`.
 - Target Rust Android `aarch64-linux-android`, `armv7-linux-androideabi`, `i686-linux-android`, `x86_64-linux-android`
 
 ```bash
@@ -139,15 +155,13 @@ npx tauri android build --apk --target aarch64 --ci
 
 Hasil build:
 
-- Salinan siap pasang: `release/sakku-1.0.0-arm64-release.apk` (11,7 MB, arm64-v8a, `minSdk 26`, `targetSdk 37`)
 - Output Gradle: `src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk`
-- SHA-256: `9A4E005F4DCEFCC462142E1D0E0F4BC20AD3EE22BFF91211C06AABA3333B2CC4` (`release/sakku-1.0.0-arm64-release.apk.sha256`)
-
-Build rilis ditandatangani skema APK Signature v2 dan **tidak meminta izin `INTERNET`** (hanya izin internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). Izin `INTERNET` hanya ada di `src/debug/AndroidManifest.xml` untuk dev server Vite.
+- Salinan rilis lokal (bila dibuat): `release/sakku-1.0.0-arm64-release.apk` beserta `.sha256`. Folder `release/` di-gitignore dan artefak rilis dibuat ulang terpisah saat rilis, sehingga ukuran dan checksum mengikuti commit build terbaru.
+- Build rilis ditandatangani skema APK Signature v2 dan **tidak meminta izin `INTERNET`** (hanya izin internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). Izin `INTERNET` hanya ada di `src/debug/AndroidManifest.xml` untuk dev server Vite.
 
 ### Rilis
 
-APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanlab/sakku-money-manager/releases/latest): `sakku-1.0.0-arm64-release.apk` beserta checksum `.sha256`.
+APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanlab/sakku-money-manager/releases/latest): `sakku-1.0.0-arm64-release.apk` beserta checksum `.sha256`. Artefak rilis dibuat ulang terpisah dari repository kerja.
 
 ### Penandatanganan APK
 
@@ -162,9 +176,9 @@ APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanl
   - `saveTextFile` memakai SAF `ACTION_CREATE_DOCUMENT` untuk cadangan JSON/CSV.
   - `openTextFile` memakai SAF `ACTION_OPEN_DOCUMENT` untuk memilih file cadangan restore.
   - `resetWidgetState` mereset privasi widget ke default tersembunyi saat Hapus Semua Data.
-- Setelah cadangan JSON berhasil disimpan, Rust mencatat `settings.last_backup_at`; banner menampilkan `Terakhir dicadangkan: <tanggal>` atau kembali menjadi pengingat setelah 30 hari.
+- Setelah cadangan JSON berhasil disimpan, `settings.last_backup_at` dicatat; tile `Backup JSON` menampilkan pill tanggal singkat dan Pengaturan menampilkan waktu backup JSON terakhir.
 - Restore memvalidasi file di Rust core, menampilkan ringkasan + konfirmasi, lalu menimpa data secara atomik dengan `.bak`.
-- Hapus Semua Data memerlukan konfirmasi ganda (ketik `HAPUS`, lalu konfirmasi akhir) dan menulis snapshot widget fresh tanpa nominal.
+- `Reset Data` di Pengaturan memerlukan konfirmasi ganda (ketik `HAPUS`, lalu konfirmasi akhir pada sheet `Hapus Semua Data`) dan menulis snapshot widget fresh tanpa nominal.
 - CSV header: `Tanggal,Waktu,Jenis,Kategori,Dompet,Nominal,Catatan`.
 
 ## Widget Android
@@ -177,7 +191,7 @@ APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanl
   - `WidgetNative.kt` — JNI `widgetDisplay`, `widgetOptions`, `widgetSaveTransaction`.
 - Rust: `core_state.rs` (state bersama Tauri + JNI), `jni_bridge.rs`, `widget.rs`.
 - Provider tunggal `SakkuMediumWidgetProvider`: bingkai solid + kartu kuning `Total Saldo` di atas + tombol `- Pengeluaran` / `+ Pemasukan` di bawah. Tap kartu = toggle privasi widget (bukan membuka aplikasi).
-- Privasi widget 100% independen dari aplikasi; saat widget tersembunyi menampilkan `Rp ••••••••` + kacamata dan nominal asli tidak dikirim ke renderer/`contentDescription`/log.
+- Privasi widget 100% independen dari aplikasi; saat widget tersembunyi menampilkan `Rp ••••••` + kacamata dan nominal asli tidak dikirim ke renderer/`contentDescription`/log. Konstanta warna aksen dipusatkan di `WidgetPalette.kt`.
 - Widget diperbarui saat tap privasi, aksi widget, `onResume`/`onStop`, opsi ukuran berubah, update sistem, dan tiap 30 menit.
 
 ## Tes
@@ -186,7 +200,7 @@ APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanl
 npm run check    # svelte-check + tsc
 npm test         # Vitest (UI, mock API, deep link, performa 10.000 transaksi)
 npm run build    # build frontend
-cd src-tauri && cargo test   # 12 tes Rust core (ledger, storage atomik, backup, widget)
+cd src-tauri && cargo test   # seluruh tes Rust core (ledger, rekap, storage atomik, backup, widget)
 ```
 
 Di Windows dengan toolchain GNU, `.cargo/config.toml` menambahkan `-Wl,--exclude-all-symbols` untuk tautan `cdylib` host tanpa memengaruhi build Android.

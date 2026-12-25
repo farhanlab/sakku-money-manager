@@ -67,7 +67,7 @@ visual dan status aset referensi, lihat `design/DESIGN.md`.
 - Koneksi ke bank atau e-wallet (saldo dan transaksi diinput manual).
 - Sinkronisasi cloud, akun, dan multi-perangkat.
 - Multi mata uang (hanya Rupiah), investasi, pajak, dan akuntansi.
-- Menyusul di tahap berikutnya: budget per kategori, transaksi berulang, grafik laporan, utang piutang, target tabungan, dan widget iOS.
+- Menyusul di tahap berikutnya: budget per kategori, transaksi berulang, utang piutang, target tabungan, dan widget iOS.
 
 ---
 
@@ -76,7 +76,7 @@ visual dan status aset referensi, lihat `design/DESIGN.md`.
 ### 3.1 Beranda dan Total Saldo
 
 - Kartu besar berisi total saldo semua dompet aktif.
-- Kartu total berganti antara 2 mode saat diketuk, dan pilihan terakhir diingat: **Terbuka** (Rp 4.250.000) dan **Tersembunyi** sebagai default (Rp ••••••••) dengan stiker kacamata yang sama persis dengan widget (`SunglassesSticker`, viewBox 56×44, miring 5°).
+- Kartu total berganti antara 2 mode saat diketuk, dan pilihan terakhir diingat: **Terbuka** (Rp 4.250.000) dan **Tersembunyi** sebagai default (`Rp ••••••`) dengan stiker kacamata yang sama persis dengan widget (`SunglassesSticker`, viewBox 56×44, miring 5°). Tidak ada tombol mata terpisah; tap kartu `Total Saldo` adalah kontrol Half Privacy aplikasi.
 - Mode aplikasi berlaku untuk saldo dompet dan riwayat. Widget punya status privasi sendiri (default tersembunyi, tap kartu kuning untuk toggle) yang tidak mengikuti mode aplikasi.
 - Kanvas aplikasi memakai latar solid flat tanpa background grid/tekstur.
 - Di bawah kartu: daftar dompet geser samping, ringkasan pemasukan dan pengeluaran bulan ini, dan 5 transaksi terakhir.
@@ -111,32 +111,41 @@ visual dan status aset referensi, lihat `design/DESIGN.md`.
 
 - Dikelompokkan per hari, terbaru di atas, dengan total pemasukan dan pengeluaran harian.
 - Tiap baris: ikon kategori, nama kategori, catatan, dompet, jam, nominal.
-- Filter jenis (Pengeluaran, Pemasukan, Transfer), dompet, kategori, dan rentang tanggal; pencarian isi catatan.
+- Filter jenis (Pengeluaran, Pemasukan, Transfer), dompet, kategori, dan rentang tanggal; tombol filter berupa ikon di sebelah kotak pencarian. Pencarian mencocokkan catatan, nama kategori, nama dompet, dan nominal (digabung dengan filter lain).
 - Ketuk untuk edit. Geser untuk hapus, dengan tombol Urungkan selama 5 detik.
 
-### 3.6 Pengaturan
+### 3.6 Lainnya dan Pengaturan
 
-- Profil: nama panggilan untuk sapaan.
-- Tampilan: tema terang atau gelap, mode saldo default.
-- Data:
-  - Kelola kategori.
-  - Ekspor CSV dengan header `Tanggal,Waktu,Jenis,Kategori,Dompet,Nominal,Catatan`.
-  - Cadangkan JSON lewat SAF native Android `ACTION_CREATE_DOCUMENT`.
-  - Pulihkan JSON lewat `ACTION_OPEN_DOCUMENT` dengan validasi + konfirmasi.
-  - Hapus semua data dengan konfirmasi ganda (ketik `HAPUS`, lalu konfirmasi akhir) yang mereset snapshot dan privasi widget.
+- Navigasi utama 4 tab + FAB: `Beranda`, `Dompet`, `+`, `Rekap`, `Lainnya`. Sub-halaman: `Riwayat Transaksi`, `Kelola Kategori`, `Pengaturan`, `Widget`.
+- Tab `Lainnya` berisi grid 4×3 dengan 12 tile: `Riwayat Transaksi`, `Kelola Kategori`, `Target Nabung` (Segera), `Anggaran` (Segera), `Transaksi Rutin` (Segera), `Mode`, `Backup JSON`, `Impor JSON`, `Ekspor CSV`, `Pengingat` (Segera), `Widget`, `Pengaturan`.
+- `Mode` langsung menukar tema `Terang`/`Gelap`; Half Privacy aplikasi diatur dengan tap kartu `Total Saldo` di Beranda dan tetap terpisah dari privasi widget.
+- Data & cadangan:
+  - `Backup JSON` lewat SAF native Android `ACTION_CREATE_DOCUMENT`; sukses mencatat `settings.last_backup_at` dan tile menampilkan pill tanggal singkat.
+  - `Impor JSON` lewat `ACTION_OPEN_DOCUMENT` dengan validasi + konfirmasi.
+  - `Ekspor CSV` dengan header `Tanggal,Waktu,Jenis,Kategori,Dompet,Nominal,Catatan`.
   - Di browser/desktop tersedia fallback unduhan/pemilih file web.
-  - Waktu cadangan terakhir disimpan di `settings.last_backup_at`; banner menampilkan `Terakhir dicadangkan: <tanggal>` bila masih dalam 30 hari, selain itu `Pengingat: cadangkan data setiap 30 hari.`
-- Keuangan: tanggal awal bulan (misalnya 25, mengikuti tanggal gajian).
-- Tentang: nama Sakku dan penjelasan bahwa data hanya ada di HP ini (tanpa teks versi).
+- `Pengaturan` berisi:
+  - `Awal Minggu`: `Senin`/`Minggu` (`settings.week_start`, default `monday`) yang memengaruhi filter Minggu di Rekap.
+  - `Penyimpanan Lokal`: ukuran data lokal (`get_storage_info`) dan waktu backup JSON terakhir.
+  - `Tentang Sakku`: info dan `Versi 1.0.0`.
+  - `Reset Data`: konfirmasi ganda (ketik `HAPUS` pada sheet `Hapus Semua Data`, lalu konfirmasi akhir) yang mereset snapshot dan privasi widget native.
 
 ### 3.7 Widget Homescreen
 
 - Hanya tersedia satu widget **4×2 wide ultra-minimal**, rasio ±2,3:1 (acuan kartu ±356×154 dp + clearance shadow 4dp), `targetCellWidth=4`, `targetCellHeight=2`, `minWidth/minHeight=250/110dp`, `minResizeWidth/minResizeHeight=250/110dp`, `maxResizeHeight=170dp`, `resizeMode=horizontal`. Ukuran bitmap mengikuti slot sebenarnya dari `OPTION_APPWIDGET_SIZES` (API 31+) atau pemetaan portrait `MIN_WIDTH × MAX_HEIGHT` / landscape `MAX_WIDTH × MIN_HEIGHT`; layout `match_parent` dengan padding 12dp/16dp, gap 8dp, tombol 51dp (48dp target sentuh + clearance shadow), dan hero mengisi sisa tinggi sehingga tidak gepeng/terpotong di launcher berbeda.
 - Isi widget hanya potongan mini Beranda: bingkai krem/gelap solid + **kartu kuning `Total Saldo`** di atas (ketuk = toggle privasi widget dengan debounce 350ms, bukan membuka `MainActivity`) + dua tombol **`- Pengeluaran`** (coral) dan **`+ Pemasukan`** (mint) sejajar di bawah; tidak ada komponen tambahan lain.
-- Kartu hero: solid `#FFD93D` tanpa grid, radius 12dp, border 3dp tinta, hard shadow 3dp tinta; label `Total Saldo` (Plus Jakarta Sans SemiBold 11sp auto-fit), pill `Minus` coral bila saldo negatif, nominal Space Grotesk Bold ±30sp auto-fit 1 baris terhadap lebar & tinggi slot (format `- Rp 115.000`), saat privasi widget tersembunyi tampil `Rp ••••••••` + ikon kacamata miring. Saat widget tersembunyi, nominal asli tidak dikirim ke renderer, `contentDescription`, atau log; snapshot aplikasi tetap menyamarkan nominal mentah saat `settings.privacy_mode` Hidden.
+- Kartu hero: solid `#FFD93D` tanpa grid, radius 12dp, border 3dp tinta, hard shadow 3dp tinta; label `Total Saldo` (Plus Jakarta Sans SemiBold 11sp auto-fit), pill `Minus` coral bila saldo negatif, nominal Space Grotesk Bold ±30sp auto-fit 1 baris terhadap lebar & tinggi slot (format `- Rp 115.000`), saat privasi widget tersembunyi tampil `Rp ••••••` + ikon kacamata miring. Saat widget tersembunyi, nominal asli tidak dikirim ke renderer, `contentDescription`, atau log; snapshot aplikasi tetap menyamarkan nominal mentah saat `settings.privacy_mode` Hidden.
 - Tema widget dan dialog mengikuti `settings.theme` aplikasi (`Light`, `Dark`, atau `System` yang mengikuti mode malam HP): Light `#FFF6E5` + tinta/border/shadow `#111111`; Dark `#141414` + tinta/border/shadow `#F5F5F5` pada bingkai, kartu kuning, dan kedua tombol; teks di atas aksen selalu `#111111`. Privasi widget disimpan terpisah di SharedPreferences `sakku_widget_prefs` (`widget_privacy_hidden`, default `true`) sehingga tidak berubah saat privasi aplikasi diubah, dan sebaliknya. Widget menampilkan saldo dari Rust core lewat JNI `widgetDisplay(dataDir, hidden)`; snapshot aplikasi tetap menyamarkan nominal mentah saat `settings.privacy_mode` Hidden. Widget di-refresh otomatis saat privasi widget di-toggle, tema/data berubah (polling ringan snapshot saat app aktif + onResume/onStop/onConfigurationChanged).
 - Tombol `- Pengeluaran` / `+ Pemasukan` membuka Dialog Activity native translusen (tanpa WebView) bertema sama: tab langsung terpilih (Pengeluaran/Pemasukan), keypad + `000`, dompet default `last_wallet_id` (fallback dompet aktif pertama), kategori aktif sesuai jenis, catatan opsional maks 200, banner `"Saldo dompet bakal minus. Tetap bisa disimpan."` bila Expense membuat saldo negatif, simpan atomik Rust core via JNI + Toast + refresh widget + `finish()`. Debounce 450ms + guard in-flight mencegah dialog ganda/penulisan ganda.
-- Render visual memakai Bitmap Canvas per komponen (`widget/render/WidgetCanvasRenderer.kt` + helper `render/`) dengan font asli `res/font/` dan latar bitmap 1 layer solid tanpa grid, radius 16dp, border 3dp, hard shadow 4dp di dalam bitmap; hitbox klik tetap tepat pada `ImageView` masing-masing. Tap kartu kuning memakai broadcast `WidgetPrivacyReceiver` (debounce 350ms) untuk toggle `widget_privacy_hidden` dan render ulang; `contentDescription` hanya `Total Saldo` / `Total Saldo, saldo tersembunyi`.
+- Render visual memakai Bitmap Canvas per komponen (`widget/render/WidgetCanvasRenderer.kt` + helper `render/`) dengan font asli `res/font/` dan latar bitmap 1 layer solid tanpa grid, radius 16dp, border 3dp, hard shadow 4dp di dalam bitmap; hitbox klik tetap tepat pada `ImageView` masing-masing. Tap kartu kuning memakai broadcast `WidgetPrivacyReceiver` (debounce 350ms) untuk toggle `widget_privacy_hidden` dan render ulang; `contentDescription` hanya `Total Saldo` / `Total Saldo, saldo tersembunyi`. Konstanta warna aksen dipusatkan di `WidgetPalette.kt`.
+
+### 3.8 Rekap
+
+- Mode ringkasan: `Pengeluaran`, `Pemasukan`, atau `Keduanya`.
+- Periode: `Hari`, `Minggu` (mengikuti `settings.week_start`), `Bulan`, dan `Custom` dengan validasi maksimal 6 bulan (186 hari).
+- Kartu ringkasan, line chart, dan donut chart dibangun dengan SVG murni di Svelte tanpa library chart eksternal. Transfer dan koreksi saldo internal dikecualikan dari ringkasan, tren, dan proporsi kategori.
+- Perhitungan uang di Rust core memakai integer `i64` melalui command `get_recap`; mode `Keduanya` menghitung `net = total_income - total_expense`; persentase pie aman saat total 0.
+- Half Privacy aplikasi menyamarkan nominal pada ringkasan, tick sumbu Y, tooltip, total donut, dan rincian kategori menjadi `Rp ••••••` (6 titik); state widget Android tetap independen.
 
 ---
 
@@ -152,8 +161,9 @@ visual dan status aset referensi, lihat `design/DESIGN.md`.
 **B. Cek saldo**
 
 1. Pengguna membuka aplikasi; saldo langsung tampil sesuai mode terakhir.
-2. Ketuk ikon mata untuk ganti mode.
+2. Ketuk kartu `Total Saldo` di Beranda untuk membuka/menutup Half Privacy aplikasi.
 3. Ketuk kartu dompet untuk melihat riwayat dompet itu.
+4. Buka tab `Rekap` untuk melihat ringkasan, tren, dan proporsi kategori otomatis.
 
 **C. Mencatat pengeluaran atau pemasukan**
 
@@ -182,8 +192,8 @@ visual dan status aset referensi, lihat `design/DESIGN.md`.
 
 **G. Cadangkan dan pulihkan**
 
-1. Buka Pengaturan, ketuk Cadangkan Data (JSON); Android membuka SAF `ACTION_CREATE_DOCUMENT` untuk memilih lokasi file, lalu `last_backup_at` dicatat dan banner berubah menjadi `Terakhir dicadangkan: <tanggal>`. Ekspor CSV memakai alur SAF yang sama.
-2. Di HP baru, ketuk Pulihkan Cadangan (JSON); Android membuka SAF `ACTION_OPEN_DOCUMENT` untuk memilih file cadangan.
+1. Buka tab `Lainnya`, ketuk tile `Backup JSON`; Android membuka SAF `ACTION_CREATE_DOCUMENT` untuk memilih lokasi file, lalu `last_backup_at` dicatat dan tile menampilkan pill tanggal singkat. Tile `Ekspor CSV` memakai alur SAF yang sama.
+2. Di HP baru, ketuk tile `Impor JSON`; Android membuka SAF `ACTION_OPEN_DOCUMENT` untuk memilih file cadangan.
 3. Rust core memvalidasi file, UI menampilkan jumlah dompet/kategori/transaksi, lalu meminta konfirmasi sebelum menimpa data secara atomik (dengan `.bak` dan rollback bila gagal).
 
 ---
@@ -201,7 +211,7 @@ visual dan status aset referensi, lihat `design/DESIGN.md`.
 - **Widget Android (Kotlin + RemoteViews + Canvas):** membaca tema dari snapshot, meminta data tampilan aman privasi ke Rust core lewat JNI, dan menulis transaksi cepat lewat JNI. Tombol `- Pengeluaran` dan `+ Pemasukan` membuka Dialog Activity native translusen (`WidgetEntryActivity` + `WidgetEntryUi`) tanpa memuat WebView; transaksi disimpan atomik oleh Rust core dan widget langsung diperbarui.
 - **Jembatan file native:** `MainActivity` memasang `SakkuAndroid` (`SakkuFileBridge`) untuk SAF simpan/buka file dan reset state widget; `src/lib/native-files.ts` memilih jalur native di Android dan fallback unduhan/input file di browser/desktop. File cadangan diproses Rust core (`export_backup`, `preview_backup`, `restore_backup`, `mark_backup_saved`).
 
-**Modul Rust:** `domain` (struct dan aturan validasi), `ledger/` (saldo, transaksi, riwayat, dompet, kategori, pengaturan), `storage` (muat, simpan atomik, backup, migrasi), `backup/` (validasi JSON dan CSV), `commands` (pintu UI ke core), `widget` (snapshot + aksi tulis cepat), `core_state` (state proses bersama), `jni_bridge` (JNI Android), `tests/` (test per area).
+**Modul Rust:** `domain/` (`mod`, `error`, `models`, `settings`, `history`, `recap`, `widget` — struct, enum, error, validasi skema), `ledger/` (saldo, transaksi `transactions/{mod,query,validation,mutations}`, dompet, kategori, pengaturan, `recap/{mod,date,buckets,pie}`), `storage` (muat, simpan atomik, backup, migrasi), `backup/` (validasi JSON dan CSV), `commands` (pintu UI ke core, termasuk `get_recap` dan `get_storage_info`), `widget` (snapshot + aksi tulis cepat), `core_state` (state proses bersama), `jni_bridge` (JNI Android), `tests/` (`support` fixture bersama + test per area).
 
 ---
 
@@ -256,9 +266,10 @@ Empat bagian inti dalam satu file `sakku.json` (tanpa server database), diserial
 | nickname | String | Sapaan di beranda |
 | theme | enum Light, Dark, System | Tema |
 | privacy_mode | enum Visible, Hidden | Mode saldo |
-| month_start_day | u8 (1–28) | Awal periode bulanan |
+| month_start_day | u8 (1–28) | Awal periode bulanan (filter periode core; tidak lagi tampil di layar Pengaturan) |
+| week_start | enum `monday`, `sunday` | Awal minggu untuk filter `Minggu` di Rekap; default `monday` (field lama tanpa ini dimigrasi aman) |
 | last_wallet_id | `Option<Uuid>` | Default di form |
-| last_backup_at | `Option<DateTime>` | Waktu cadangan JSON terakhir berhasil disimpan (default null; field lama tanpa ini dimigrasi aman) |
+| last_backup_at | `Option<String>` (ISO-8601) | Waktu cadangan JSON terakhir berhasil disimpan (default null; field lama tanpa ini dimigrasi aman) |
 | onboarded | bool | Sudah lewat layar awal |
 
 **Catatan desain**
@@ -286,9 +297,9 @@ Empat bagian inti dalam satu file `sakku.json` (tanpa server database), diserial
 
 - Alat: Rust stable, Node.js LTS, Android Studio, Android SDK dan NDK, JDK 17.
 - Target minimal Android 8.0 (API 26); build diverifikasi dengan `npx tauri android build --apk --target aarch64 --ci`.
-- Tidak ada plugin widget eksternal; seluruh widget dan dialog native memakai kode Kotlin di `src-tauri/gen/android`.
+- Tidak ada plugin widget eksternal; seluruh widget dan dialog native memakai kode Kotlin di `src-tauri/gen/android`. File generated Tauri (mis. `app/src/main/java/com/sakku/app/generated/`, `tauri.settings.gradle`, `tauri.build.gradle.kts`, `tauri.properties`) dibedakan dari kode hand-written (`MainActivity.kt`, `SakkuFileBridge.kt`, `widget/**`, resource kustom).
 - Format Rupiah `Rp 1.250.000`, batas Rp 999.999.999.999 per transaksi, operasi memakai `checked_add`.
-- Tanpa analytics dan izin internet. Catatan implementasi: `AndroidManifest.xml` saat ini belum menyetel `android:allowBackup="false"` (mengikuti default platform); perilaku ini tidak diubah dalam cleanup dan perlu keputusan terpisah. Aplikasi mengingatkan cadangan setiap 30 hari.
+- Tanpa analytics dan izin internet. Catatan implementasi: `AndroidManifest.xml` saat ini belum menyetel `android:allowBackup="false"` (mengikuti default platform); perilaku ini tidak diubah dalam cleanup dan perlu keputusan terpisah. Pencadangan dilakukan manual lewat tile `Backup JSON` di tab Lainnya; banner pengingat 30 hari tidak lagi ditampilkan.
 - Tes wajib: rumus saldo 4 jenis transaksi, edit dan hapus transaksi, arsip dompet, simpan atomik, pulihkan file rusak.
 - Ukuran APK target di bawah 20 MB.
 
@@ -319,8 +330,8 @@ Ciri utamanya garis hitam tebal, bayangan padat tanpa blur, warna flat yang nabr
 - Ikon stiker: SVG garis 2,5 px, isi flat, bayangan padat, miring 3–6 derajat.
 - Ide ikon: Cash (uang kertas melet), Bank (gedung bermata), E-wallet (HP berpetir), Makan (mangkok mi), Transport (helm ojol), Jajan (boba), Gaji (amplop konfeti), saldo tersembunyi (kacamata hitam).
 - Tombol ditekan geser 4 px dan bayangan hilang. Umpan balik getar belum diimplementasikan di kode saat ini.
-- Microcopy santai: "Cuan masuk!", "Tercatat. Dompet aman?", "Belum ada transaksi. Masih suci." Pesan error dan konfirmasi hapus memakai bahasa lugas.
-- Navigasi: Beranda, Riwayat, Dompet, Atur, dengan tombol + di tengah yang membuka lembar input dari bawah.
+- Microcopy santai: "Tercatat. Dompet aman?" dan pesan lugas lain; empty state transaksi berbunyi "Belum ada transaksi." dengan arahan memakai tombol +. Pesan error dan konfirmasi hapus memakai bahasa lugas.
+- Navigasi: Beranda, Dompet, tombol `+` di tengah (membuka lembar input dari bawah), Rekap, Lainnya. Sub-halaman: Riwayat Transaksi, Kelola Kategori, Pengaturan, Widget; sub-halaman memakai header bersama `SubpageHeader` (tombol kembali, judul seragam).
 - Widget memakai komponen native Kotlin/RemoteViews; border, kartu, tombol, kacamata, dan bayangan digambar lewat Bitmap Canvas dengan font dari `res/font/` (bukan ekspor ikon gambar).
 
 ---
@@ -392,7 +403,7 @@ Ciri utamanya garis hitam tebal, bayangan padat tanpa blur, warna flat yang nabr
 - Task-46 Halaman pengaturan
 - Task-47 Tanggal awal bulan
 - Task-48 Ekspor CSV header `Tanggal,Waktu,Jenis,Kategori,Dompet,Nominal,Catatan` via SAF native
-- Task-49 Cadangkan ke file via SAF native + catat `last_backup_at` + banner dinamis
+- Task-49 Cadangkan ke file via SAF native + catat `last_backup_at` + pill tanggal singkat di tile Backup JSON
 - Task-50 Pulihkan via SAF native dengan validasi dan konfirmasi
 - Task-51 Hapus semua data dengan konfirmasi ganda + reset snapshot/privasi widget dan pengingat backup
 
@@ -407,6 +418,13 @@ Ciri utamanya garis hitam tebal, bayangan padat tanpa blur, warna flat yang nabr
 - Task-58 Uji aksesibilitas dan beberapa ukuran layar
 - Task-59 Ikon aplikasi dan splash
 - Task-60 Build APK rilis bertanda tangan
+
+### M7. Rekap, Lainnya, dan Pemeliharaan
+
+- Task-61 Rekap otomatis: filter mode/periode/custom maks 186 hari, ringkasan, line chart & donut SVG murni, command `get_recap` integer `i64`.
+- Task-62 Restrukturisasi navigasi 5 slot + FAB, sub-halaman `Riwayat Transaksi` dengan pencarian multidimensi dan filter ikon di kotak cari.
+- Task-63 Tab `Lainnya` grid 4×3 12 tile, `Pengaturan` (Awal Minggu, Penyimpanan Lokal via `get_storage_info`, Tentang Sakku + versi, Reset Data), dan cleanup dead code/refactor struktur modul.
+- Task-64 Sinkronisasi dokumentasi dan konstanta warna widget di `WidgetPalette.kt`.
 
 ---
 
@@ -423,7 +441,7 @@ Ciri utamanya garis hitam tebal, bayangan padat tanpa blur, warna flat yang nabr
 **Risiko**
 
 - Ukuran sel widget berbeda antar-launcher: bitmap mengikuti options/min-max dan dimensi dibagi lewat `res/values/dimens.xml`.
-- Data hilang karena uninstall atau HP rusak: pengingat backup 30 hari.
+- Data hilang karena uninstall atau HP rusak: backup JSON manual tersedia lewat tile `Backup JSON` di Lainnya (pengingat otomatis belum aktif).
 - Animasi berat di HP murah: bayangan tanpa blur, animasi hanya transform.
 
 **Keputusan terbuka**

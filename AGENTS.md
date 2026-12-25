@@ -3,7 +3,7 @@
 ## Stack & sumber kebenaran
 
 - Stack: Tauri 2, Rust (`serde`, `serde_json`, `uuid`, `chrono`, `thiserror`, `csv`), Svelte 5, TypeScript, Tailwind CSS 4, Kotlin Android.
-- Acuan fitur & skema: `docs/sakku-PRD.md`. Acuan token/status desain: `design/DESIGN.md`; screenshot final di `docs/preview/`, kode HTML referensi historis di `design/` (dikecualikan dari statistik bahasa lewat `.gitattributes`).
+- Acuan fitur & skema: `docs/sakku-PRD.md`. Acuan token/status desain: `design/DESIGN.md`; screenshot final di `docs/preview/` (screenshot layar baru menyusul), kode HTML referensi historis di `design/` (dikecualikan dari statistik bahasa lewat `.gitattributes`).
 - Aplikasi 100% offline: tanpa request jaringan dan tanpa izin `INTERNET` di build rilis.
 
 ## Invariant arsitektur
@@ -18,9 +18,10 @@
 
 - Gaya Neo Brutalism; teks di atas semua warna aksen (`#FFD93D`, `#6BE585`, `#FF6B6B`, `#6CB4FF`, `#B892FF`) wajib `#111111`.
 - **Tanpa background grid/tekstur graph-paper** di app maupun widget; kanvas dan bingkai selalu solid flat (`#FFF6E5` terang, `#141414` gelap).
-- Tidak ada gradien dekoratif, blurred shadow, glassmorphism, chart, login, atau PIN.
-- Margin halaman seragam 16px; header layar 80px (16 + 48 + 16) dengan judul rata atas; konten `gap-lg` 16px dan kartu `p-lg`.
-- Istilah UI transaksi: `Pengeluaran`, `Pemasukan`, `Transfer`. Tidak boleh ada pilihan/tab/filter/menu `Penyesuaian` atau label `Keluar`/`Masuk` untuk jenis transaksi.
+- Tidak ada gradien dekoratif, blurred shadow, glassmorphism, login, atau PIN. Chart pada layar Rekap memakai SVG murni di Svelte (tanpa library chart eksternal).
+- Margin halaman seragam 16px; header layar 80px (16 + 48 + 16) dengan judul rata atas. Sub-halaman memakai `SubpageLayout`/`SubpageHeader` bersama (`items-center`, tombol kembali 48px, judul seragam); konten `gap-lg` 16px dan kartu `p-lg`.
+- Istilah UI transaksi: `Pengeluaran`, `Pemasukan`, `Transfer`. Tidak boleh ada pilihan/tab/filter/menu `Penyesuaian` atau label `Keluar`/`Masuk` untuk jenis transaksi/filter. Pengecualian: tab mini proporsi kategori di Rekap memakai `Kategori Keluar` / `Kategori Masuk`.
+- Half Privacy aplikasi di-toggle dengan tap kartu `Total Saldo` di Beranda; nominal tersamar memakai panjang tetap `Rp ••••••` (6 titik).
 - Arah transaksi wajib menampilkan warna **dan** tanda `+`/`-`. Target sentuh minimal 48dp, kontras teks minimal 4.5:1.
 - Ikon kacamata Beranda, pratinjau widget, dan widget memakai bentuk stiker yang sama (`SunglassesSticker` / `drawSunglasses`).
 
@@ -28,16 +29,17 @@
 
 - Hanya satu widget **4x2 wide ultra-minimal** (`SakkuMediumWidgetProvider`, layout `widget_sakku_medium.xml`): bingkai solid tanpa grid, kartu kuning `Total Saldo`, tombol `- Pengeluaran` / `+ Pemasukan`.
 - Render Bitmap Canvas per komponen di `widget/render/` (font `res/font/`, border, hard shadow); ukuran slot mengikuti `OPTION_APPWIDGET_SIZES` atau pemetaan portrait `MIN_WIDTH × MAX_HEIGHT` / landscape `MAX_WIDTH × MIN_HEIGHT`; dimensi dibagi lewat `res/values/dimens.xml`.
-- Tema mengikuti `settings.theme`; font hero sama untuk mode privasi tersembunyi/terbuka; nominal panjang dikompres horizontal.
+- Tema mengikuti `settings.theme`; font hero sama untuk mode privasi tersembunyi/terbuka; nominal panjang dikompres horizontal. Konstanta warna aksen dipusatkan di `WidgetPalette.kt`.
 - Privasi widget 100% terpisah lewat SharedPreferences `sakku_widget_prefs` (`widget_privacy_hidden`, default tersembunyi). Tap kartu kuning = toggle privasi (debounce 350ms) via `WidgetPrivacyReceiver`, bukan membuka `MainActivity`.
-- Saat widget tersembunyi, nominal asli tidak boleh dikirim ke renderer, `contentDescription`, atau log.
+- Saat widget tersembunyi, nominal ditampilkan sebagai `Rp ••••••` (6 titik); nominal asli tidak boleh dikirim ke renderer, `contentDescription`, atau log.
 - Popup native `WidgetEntryActivity` menulis transaksi lewat JNI `WidgetNative` ke Rust core yang sama (`core_state`).
+- Batas generated vs hand-written di `src-tauri/gen/android/`: file generated Tauri (`app/src/main/java/com/sakku/app/generated/`, `tauri.settings.gradle`, `tauri.build.gradle.kts`, `tauri.properties`, `buildSrc/`, skrip Gradle root) jangan diedit manual; kode hand-written ada di `app/src/main/java/com/sakku/app/` (`MainActivity.kt`, `SakkuFileBridge.kt`, `widget/**`) dan resource kustom di `app/src/main/res/`. Jangan pindahkan package/class yang dirujuk manifest/appwidget/JNI.
 
 ## Data & Cadangan
 
 - Android memakai alur native SAF via `SakkuAndroid` (`SakkuFileBridge`): `ACTION_CREATE_DOCUMENT` untuk cadangan JSON/CSV, `ACTION_OPEN_DOCUMENT` untuk restore. Fallback `Blob`/input file hanya untuk browser/desktop.
-- Cadangan sukses mencatat `settings.last_backup_at`; banner dinamis 30 hari.
-- Hapus Semua Data memakai konfirmasi ganda, menulis snapshot fresh, dan mereset privasi widget native.
+- Cadangan sukses mencatat `settings.last_backup_at`; tile `Backup JSON` menampilkan pill tanggal singkat dan Pengaturan menampilkan waktu backup JSON terakhir.
+- `Reset Data` di Pengaturan memakai konfirmasi ganda (sheet `Hapus Semua Data`), menulis snapshot fresh, dan mereset privasi widget native.
 - CSV header: `Tanggal,Waktu,Jenis,Kategori,Dompet,Nominal,Catatan`.
 
 ## Workflow & verifikasi
