@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 - Onboarding — Sakku</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FFD93D',
+        'on-primary': '#111111',
+        'income': '#6BE585',
+        'on-income': '#111111',
+        'expense': '#FF6B6B',
+        'on-expense': '#111111',
+        'transfer': '#6CB4FF',
+        'on-transfer': '#111111',
+        'secondary': '#B892FF',
+        'on-secondary': '#111111',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-surface': '#FFF6E5',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#111111',
+        'light-outline': '#111111',
+        'light-muted': '#4A453C',
+        'dark-surface': '#141414',
+        'dark-on-surface': '#F5F5F5',
+        'dark-surface-container': '#1F1F1F',
+        'dark-on-surface-container': '#F5F5F5',
+        'dark-outline': '#F5F5F5',
+        'dark-muted': '#B8B8B8',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'sheet': '20px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'press': '80ms',
+        'sheet-enter': '220ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'sheet-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .nb-shadow { box-shadow: 4px 4px 0px #111111; }
+    .nb-shadow-sm { box-shadow: 2px 2px 0px #111111; }
+    .nb-press:active { transform: translate(4px, 4px); box-shadow: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex justify-center">
+  <div class="w-full max-w-[390px] min-h-[884px] bg-light-surface flex flex-col justify-between px-lg py-2xl gap-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Brand & Hero -->
+    <header class="flex flex-col gap-lg pt-sm">
+      <div class="flex items-center gap-md">
+        <!-- Tilted Yellow Wallet Sticker Icon -->
+        <div class="w-[52px] h-[52px] flex items-center justify-center -rotate-[5deg]" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <rect x="7" y="13" width="34" height="26" rx="6" fill="#111111"></rect>
+            <rect x="4" y="10" width="34" height="26" rx="6" fill="#FFD93D" stroke="#111111" stroke-width="2.5"></rect>
+            <path d="M10 10V7a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v3" fill="#6BE585" stroke="#111111" stroke-width="2.5"></path>
+            <rect x="26" y="19" width="14" height="10" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"></rect>
+            <circle cx="32" cy="24" r="2" fill="#111111"></circle>
+          </svg>
+        </div>
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tracking-tight text-light-on-surface">Sakku</span>
+      </div>
+
+      <div class="flex flex-col gap-sm">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+          Uang kamu, cuma di HP kamu.
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-muted text-pretty">
+          100% offline. Tanpa akun, tanpa server, tanpa internet.
+        </p>
+      </div>
+    </header>
+
+    <!-- Single White Neo Brutalist Setup Card -->
+    <main class="flex-1 flex flex-col justify-center">
+      <section data-component-id="card-setup" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container border-[3px] border-light-outline rounded p-xl nb-shadow flex flex-col gap-xl">
+        <!-- Nama panggilan -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Nama panggilan</span>
+          <input type="text" placeholder="Contoh: Farhan" class="w-full min-h-[48px] px-lg bg-light-surface-container text-light-on-surface placeholder:text-light-muted border-[3px] border-light-outline rounded font-body text-body-md focus:ring-0 focus:border-light-outline">
+        </label>
+
+        <!-- Quick-pick wallet chips -->
+        <div class="flex flex-col gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Pilih dompet pertama</span>
+          <div class="flex flex-wrap gap-sm">
+            <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="min-h-[48px] px-lg bg-primary text-on-primary border-[3px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center nb-shadow-sm">
+              <span data-design-text-token="label-lg">Cash</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="min-h-[48px] px-lg bg-light-surface-container text-light-on-surface border-[3px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">
+              <span data-design-text-token="label-lg">BCA</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="min-h-[48px] px-lg bg-light-surface-container text-light-on-surface border-[3px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">
+              <span data-design-text-token="label-lg">GoPay</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="min-h-[48px] px-lg bg-light-surface-container text-light-on-surface border-[3px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">
+              <span data-design-text-token="label-lg">DANA</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="min-h-[48px] px-lg bg-light-surface-container text-light-on-surface border-[3px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">
+              <span data-design-text-token="label-lg">OVO</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="min-h-[48px] px-lg bg-light-surface-container text-light-on-surface border-[3px] border-light-outline rounded-pill font-label text-label-lg inline-flex items-center justify-center">
+              <span data-design-text-token="label-lg">ShopeePay</span>
+            </button>
+          </div>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">
+            Bisa tambah atau ganti nama dompet nanti.
+          </p>
+        </div>
+
+        <!-- Saldo awal -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Saldo awal (boleh 0)</span>
+          <div class="flex items-center min-h-[48px] bg-light-surface-container border-[3px] border-light-outline rounded px-lg gap-sm">
+            <span aria-hidden="true" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rp</span>
+            <input type="text" inputmode="numeric" placeholder="0" class="w-full p-0 bg-transparent border-0 text-light-on-surface placeholder:text-light-muted font-title text-title-md tabular-nums focus:ring-0">
+          </div>
+        </label>
+      </section>
+    </main>
+
+    <!-- Primary CTA -->
+    <footer class="pt-sm">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] h-14 px-xl bg-primary text-on-primary border-[3px] border-light-outline rounded font-label text-label-lg inline-flex items-center justify-center nb-shadow nb-press transition-transform duration-press ease-press">
+        <span data-design-text-token="label-lg">Mulai Catat</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
