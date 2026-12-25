@@ -12,6 +12,18 @@ data class WidgetPalette(
   val muted: Int,
 ) {
   companion object {
+    const val HEX_ACCENT_INK = "#111111"
+    const val HEX_ACCENT_CORAL = "#FF6B6B"
+    const val HEX_ACCENT_YELLOW = "#FFD93D"
+    const val HEX_ACCENT_MINT = "#6BE585"
+    const val HEX_ACCENT_BLUE = "#6CB4FF"
+
+    val accentInk: Int = Color.parseColor(HEX_ACCENT_INK)
+    val accentCoral: Int = Color.parseColor(HEX_ACCENT_CORAL)
+    val accentYellow: Int = Color.parseColor(HEX_ACCENT_YELLOW)
+    val accentMint: Int = Color.parseColor(HEX_ACCENT_MINT)
+    val accentBlue: Int = Color.parseColor(HEX_ACCENT_BLUE)
+
     fun of(context: Context, themeMode: String?): WidgetPalette {
       val systemNight =
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
@@ -34,7 +46,7 @@ data class WidgetPalette(
         WidgetPalette(
           dark = false,
           bg = Color.parseColor("#FFF6E5"),
-          ink = Color.parseColor("#111111"),
+          ink = accentInk,
           container = Color.parseColor("#FFFFFF"),
           muted = Color.parseColor("#4A453C"),
         )

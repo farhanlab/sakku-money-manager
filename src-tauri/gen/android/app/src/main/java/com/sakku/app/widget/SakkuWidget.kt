@@ -12,6 +12,7 @@ import android.util.SizeF
 import android.widget.RemoteViews
 import com.sakku.app.R
 import com.sakku.app.widget.render.WidgetCanvasRenderer
+import com.sakku.app.widget.render.WidgetPalette
 import org.json.JSONObject
 import java.io.File
 import kotlin.math.abs
@@ -33,7 +34,7 @@ object SakkuWidgetRenderer {
   const val EXTRA_KIND = "sakku_kind"
 
   private const val SNAPSHOT_FILE = "widget_snapshot.json"
-  private const val HIDDEN_BALANCE = "Rp ••••••••"
+  private const val HIDDEN_BALANCE = "Rp ••••••"
 
   private fun readSnapshotTheme(context: Context): String {
     return try {
@@ -220,7 +221,7 @@ object SakkuWidgetRenderer {
         geometry.buttonWidthPx,
         geometry.buttonHeightPx,
         "- Pengeluaran",
-        android.graphics.Color.parseColor("#FF6B6B"),
+        WidgetPalette.accentCoral,
       ),
     )
     views.setImageViewBitmap(
@@ -229,7 +230,7 @@ object SakkuWidgetRenderer {
         geometry.buttonWidthPx,
         geometry.buttonHeightPx,
         "+ Pemasukan",
-        android.graphics.Color.parseColor("#6BE585"),
+        WidgetPalette.accentMint,
       ),
     )
     views.setOnClickPendingIntent(

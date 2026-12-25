@@ -13,15 +13,15 @@ import com.sakku.app.widget.render.WidgetPalette
 /** Tema, warna, drawable neo-brutalism, dan tipografi dialog popup widget. */
 internal class WidgetEntryStyle(private val activity: Activity) {
   // Teks di atas warna aksen selalu #111111 di kedua tema.
-  val accentInk = Color.parseColor("#111111")
-  val coral = Color.parseColor("#FF6B6B")
-  val mint = Color.parseColor("#6BE585")
-  val yellow = Color.parseColor("#FFD93D")
+  val accentInk = WidgetPalette.accentInk
+  val coral = WidgetPalette.accentCoral
+  val mint = WidgetPalette.accentMint
+  val yellow = WidgetPalette.accentYellow
   val blush = Color.parseColor("#FFD6D2")
 
   var surface = Color.parseColor("#FFF6E5")
     private set
-  var ink = Color.parseColor("#111111")
+  var ink = WidgetPalette.accentInk
     private set
   var container = Color.parseColor("#FFFFFF")
     private set

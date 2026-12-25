@@ -10,8 +10,8 @@ import android.graphics.Typeface
 import com.sakku.app.widget.widgetSp
 import kotlin.math.max
 
-private val ACCENT_INK = Color.parseColor("#111111")
-private val LENS_BLUE = Color.parseColor("#6CB4FF")
+private val ACCENT_INK = WidgetPalette.accentInk
+private val LENS_BLUE = WidgetPalette.accentBlue
 private val GLINT = Color.parseColor("#FFFFFF")
 
 internal fun newBitmap(context: Context, widthPx: Int, heightPx: Int): Bitmap {

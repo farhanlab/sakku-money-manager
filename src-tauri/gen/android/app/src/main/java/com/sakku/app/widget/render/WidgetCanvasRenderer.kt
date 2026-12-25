@@ -3,7 +3,6 @@ package com.sakku.app.widget.render
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
@@ -23,9 +22,9 @@ class WidgetCanvasRenderer(private val context: Context, themeMode: String?) {
   private val palette: WidgetPalette = WidgetPalette.of(context, themeMode)
 
   // Teks di atas warna aksen selalu #111111 di kedua mode.
-  private val accentInk = Color.parseColor("#111111")
-  private val coral = Color.parseColor("#FF6B6B")
-  private val yellow = Color.parseColor("#FFD93D")
+  private val accentInk = WidgetPalette.accentInk
+  private val coral = WidgetPalette.accentCoral
+  private val yellow = WidgetPalette.accentYellow
 
   private val spaceBold: Typeface = runCatching {
     context.resources.getFont(R.font.space_grotesk_bold)
