@@ -194,7 +194,7 @@ Di Windows dengan toolchain GNU, `.cargo/config.toml` menambahkan `-Wl,--exclude
 ## Dokumentasi terkait
 
 - [PRD](docs/sakku-PRD.md) — fitur, alur, arsitektur, skema `sakku.json`, milestone.
-- [Design reference](design/DESIGN.md) — token visual, aturan layout, pemetaan kode HTML referensi ke screenshot `docs/preview/`.
+- [Design reference](design/DESIGN.md) — token visual, aturan layout, status referensi desain.
 - [AGENTS.md](AGENTS.md) — aturan engineering & invariant proyek.
 
 ## Lisensi
