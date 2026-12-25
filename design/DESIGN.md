@@ -95,6 +95,6 @@ iterasi widget lama sudah dihapus.
 | `beranda-gelap` | `code.html` | `docs/preview/beranda-gelap.png` |
 | Widget 4×2 | implementasi Kotlin + `WidgetMedium.svelte` | `docs/preview/widget-showcase.png` |
 
-Kode HTML di `design/` ditandai `linguist-documentation` di `.gitattributes` agar tidak
+Semua file HTML ditandai `linguist-detectable=false` di `.gitattributes` agar tidak
 dihitung dalam statistik bahasa GitHub. Folder `design/` tetap bagian dari proyek dan
 repo; jangan menyalin HTML Stitch mentah ke komponen produksi.
