@@ -10,6 +10,8 @@
     "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify": "npm run check && npm test && npm run build",
+    "android:apk": "tauri android build --apk --target aarch64 --ci",
     "tauri": "tauri"
   },
   "dependencies": {

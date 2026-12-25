@@ -76,9 +76,18 @@ Widget 4×2 wide ultra-minimal: kartu kuning **Total Saldo**, tombol **- Pengelu
 
 ## Struktur folder
 
-Frontend memakai pemisahan berbasis fitur: shell aplikasi di `app/`, layar dan komponen khusus fitur di `features/`, komponen bersama di `components/`, state di `store/`, akses API/native di `services/`, helper murni di `utils/`, data konstan di `constants/`, dan halaman dev di `dev/`. Core Rust serta widget Android Kotlin tetap terpisah di `src-tauri/`.
+Repo memakai layout boilerplate mobile app Tauri 2 yang feature-first dan minimal: shell serta navigasi di `src/app/`, layar per fitur di `src/features/`, komponen bersama di `src/components/`, state di `src/store/`, akses API/native di `src/services/`, helper murni di `src/utils/`, data konstan di `src/constants/`, dan halaman dev di `src/dev/`. Core Rust serta widget Android Kotlin berada di `src-tauri/`.
 
 ```text
+.github/                      CI (npm run verify + cargo test) dan template PR
+.cargo/                       konfigurasi linker host Windows GNU
+design/                       DESIGN.md + referensi historis: atur, beranda, beranda-gelap,
+                              catat-transaksi, dompet, lainnya, rekap, riwayat
+docs/
+  ARCHITECTURE.md             arsitektur, alur data, batas modul, generated vs tracked
+  PRD.md                      PRD fitur & skema
+  preview/                    screenshot UI & widget untuk README
+public/                       ikon & manifest web
 src/
   app/                        Shell aplikasi
     App.svelte, App.test.ts
@@ -130,14 +139,9 @@ src-tauri/
                               WidgetEntryStyle.kt, WidgetEntryModels.kt, WidgetNative.kt,
                               WidgetPrivacy.kt, WidgetMetrics.kt, render/*
     res/                      layout, font, values/dimens.xml, xml/appwidget info, mipmap
-docs/sakku-PRD.md             PRD fitur & skema
-docs/preview/                 screenshot UI & widget untuk README
-design/DESIGN.md              token visual + status referensi desain
-design/                       referensi historis: atur, beranda, beranda-gelap, catat-transaksi,
-                              dompet, lainnya, rekap, riwayat
-public/                       ikon & manifest web
-release/                      APK rilis lokal + checksum (gitignored, dibuat ulang terpisah)
 ```
+
+File boilerplate dan dokumentasi di root: `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `.editorconfig`, `.gitignore`, `.gitattributes`. Folder generated/cache lokal (`node_modules/`, `dist/`, `src-tauri/target/`, build Gradle, keystore, dan data pengguna) tidak di-commit; daftarnya terdokumentasi di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Menjalankan
 
@@ -172,13 +176,12 @@ Prasyarat:
 npm run tauri android dev
 
 # Build APK rilis bertanda tangan (arm64)
-npx tauri android build --apk --target aarch64 --ci
+npm run android:apk
 ```
 
 Hasil build:
 
-- Output Gradle: `src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk`
-- Salinan rilis lokal (bila dibuat): `release/sakku-1.0.0-arm64-release.apk` beserta `.sha256`. Folder `release/` di-gitignore dan artefak rilis dibuat ulang terpisah saat rilis, sehingga ukuran dan checksum mengikuti commit build terbaru.
+- Output Gradle: `src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk` (artefak lokal, di-gitignore).
 - Build rilis ditandatangani skema APK Signature v2 dan **tidak meminta izin `INTERNET`** (hanya izin internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). Izin `INTERNET` hanya ada di `src/debug/AndroidManifest.xml` untuk dev server Vite.
 
 ### Rilis
@@ -221,6 +224,7 @@ APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanl
 ## Tes
 
 ```bash
+npm run verify   # check + test + build frontend
 npm run check    # svelte-check + tsc
 npm test         # Vitest (UI, mock API, deep link, performa 10.000 transaksi)
 npm run build    # build frontend
@@ -231,8 +235,12 @@ Di Windows dengan toolchain GNU, `.cargo/config.toml` menambahkan `-Wl,--exclude
 
 ## Dokumentasi terkait
 
-- [PRD](docs/sakku-PRD.md) — fitur, alur, arsitektur, skema `sakku.json`, milestone.
+- [Arsitektur](docs/ARCHITECTURE.md) — struktur folder, alur data, batas modul, generated vs tracked.
+- [PRD](docs/PRD.md) — fitur, alur, skema `sakku.json`, milestone.
 - [Design reference](design/DESIGN.md) — token visual, aturan layout, status referensi desain.
+- [Kontribusi](CONTRIBUTING.md) — alur kerja, konvensi commit, dan verifikasi.
+- [Changelog](CHANGELOG.md) — riwayat perubahan penting.
+- [Keamanan](SECURITY.md) — pelaporan celah keamanan dan privasi data.
 - [AGENTS.md](AGENTS.md) — aturan engineering & invariant proyek.
 
 ## Lisensi

@@ -50,4 +50,3 @@ local.properties
 # Build artifact
 *.apk
 *.aab
-release/
