@@ -1,6 +1,7 @@
 # Sakku
 
 [![Lisensi: MIT](https://img.shields.io/badge/Lisensi-MIT-FFD93D?style=flat-square&labelColor=111111)](LICENSE)
+[![Rilis](https://img.shields.io/github/v/release/farhanlab/sakku-money-manager?style=flat-square&label=rilis&labelColor=111111&color=B892FF)](https://github.com/farhanlab/sakku-money-manager/releases/latest)
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-6CB4FF?style=flat-square&labelColor=111111)](https://tauri.app)
 [![Svelte 5](https://img.shields.io/badge/Svelte-5-FF6B6B?style=flat-square&labelColor=111111)](https://svelte.dev)
 [![Android Widget 4x2](https://img.shields.io/badge/Android-Widget%204x2-6BE585?style=flat-square&labelColor=111111)](src-tauri/gen/android/app/src/main/java/com/sakku/app/widget)
@@ -119,6 +120,10 @@ Hasil build:
 - SHA-256: `9A4E005F4DCEFCC462142E1D0E0F4BC20AD3EE22BFF91211C06AABA3333B2CC4` (`release/sakku-1.0.0-arm64-release.apk.sha256`)
 
 Build rilis ditandatangani skema APK Signature v2 dan **tidak meminta izin `INTERNET`** (hanya izin internal `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). Izin `INTERNET` hanya ada di `src/debug/AndroidManifest.xml` untuk dev server Vite.
+
+### Rilis
+
+APK siap pasang tersedia di halaman [GitHub Releases](https://github.com/farhanlab/sakku-money-manager/releases/latest): `sakku-1.0.0-arm64-release.apk` beserta checksum `.sha256`.
 
 ### Penandatanganan APK
 
