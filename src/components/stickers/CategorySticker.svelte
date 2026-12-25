@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { toneBackground, normalizeTone } from '../../lib/tone';
+  import { toneBackground, normalizeTone } from '../../utils/tone';
   import CategoryGlyph from './CategoryGlyph.svelte';
 
   let {

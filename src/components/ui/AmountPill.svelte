@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { PrivacyMode, TransactionKind } from '../../lib/api';
-  import { formatSignedMoney } from '../../lib/format';
-  import { kindPillSurface } from '../../lib/tone';
+  import type { PrivacyMode, TransactionKind } from '../../services/api';
+  import { formatSignedMoney } from '../../utils/format';
+  import { kindPillSurface } from '../../utils/tone';
 
   let {
     kind,

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { app } from '../lib/app-state.svelte';
-  import { CATEGORY_ICON_OPTIONS, WALLET_ICON_OPTIONS } from '../lib/icons';
-  import type { Tone } from '../lib/tone';
+  import { app } from '../store/app-state.svelte';
+  import { CATEGORY_ICON_OPTIONS, WALLET_ICON_OPTIONS } from '../constants/icons';
+  import type { Tone } from '../utils/tone';
   import CategorySticker from '../components/stickers/CategorySticker.svelte';
   import SakkuLogo from '../components/stickers/SakkuLogo.svelte';
   import SunglassesSticker from '../components/stickers/SunglassesSticker.svelte';

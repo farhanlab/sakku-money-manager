@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { toneSurface, type Tone } from '../../lib/tone';
+  import { toneSurface, type Tone } from '../../utils/tone';
 
   let {
     tone = 'primary',

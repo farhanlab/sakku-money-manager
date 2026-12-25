@@ -73,48 +73,67 @@ Widget 4×2 wide ultra-minimal: kartu kuning **Total Saldo**, tombol **- Pengelu
 
 ## Struktur folder
 
+Frontend memakai pemisahan berbasis fitur: shell aplikasi di `app/`, layar dan komponen khusus fitur di `features/`, komponen bersama di `components/`, state di `store/`, akses API/native di `services/`, helper murni di `utils/`, data konstan di `constants/`, dan halaman dev di `dev/`. Core Rust serta widget Android Kotlin tetap terpisah di `src-tauri/`.
+
 ```text
 src/
-  App.svelte, main.ts, app.css
-  screens/                  Beranda, Dompet, Riwayat, Kategori, Lainnya, Rekap, Pengaturan,
-                            Onboarding, WidgetPreview
-  dev/                      KitPage.svelte (#komponen), Toggle.svelte
-  components/
-    ui/, stickers/, layout/, transaction/, history/, wallet/, category/, settings/,
-    recap/, lainnya/, widget/
-  lib/
-    api/
-      index.ts, types.ts, tauri.ts
-      tests/                transactions, wallets, categories, backup-csv, recap, widget,
-                            performance, helpers
-      mock/                 commands/{transactions,wallets,categories,settings,backup,recap,widget,dev}.ts,
-                            storage, seed, ledger, recap, snapshot, backup, ids, utils, index
-    app-state.svelte.ts, format.ts, routes.ts, theme.ts, tone.ts, icons.ts,
-    keypad.ts, native-files.ts, download.ts, transaction-display.ts, wallet-presets.ts,
-    recap.ts, local-date.ts, chart.ts, lainnya-tiles.ts
+  app/                        Shell aplikasi
+    App.svelte, App.test.ts
+    main.ts, app.css
+    navigation/               BottomNav, BackButton, SubpageHeader, SubpageLayout, routes
+    theme/                    theme.ts
+  features/                   Layar per fitur + komponen khusus fitur
+    beranda/                  Beranda.svelte
+    dompet/                   Dompet.svelte + components/ (WalletSheet, DeleteWalletSheet,
+                              AdjustBalanceSheet)
+    riwayat/                  Riwayat.svelte + components/ (FilterSheet, HistoryRow)
+    transaksi/                TransactionSheet, TransactionRow, TransactionAmountHeader,
+                              TransactionWalletSection
+    kategori/                 Kategori.svelte + components/ (CategorySheet)
+    rekap/                    Rekap.svelte + components/ (RecapLineChart, RecapDonut)
+    lainnya/                  Lainnya.svelte + components/ (MenuTile)
+    pengaturan/               Pengaturan.svelte + components/ (DeleteAllSheet, RestoreSheet)
+    onboarding/               Onboarding.svelte
+    widget/                   WidgetPreview.svelte, WidgetMedium.svelte
+  components/                 Komponen UI lintas fitur
+    ui/                       Button, Card, Chip, Sheet, TextField, Icon, dll.
+    stickers/                 SakkuLogo, sunglasses, category/wallet sticker
+  store/                      app-state.svelte.ts (+ test)
+  services/                   Integrasi dengan luar UI
+    api/                      index.ts, types.ts, tauri.ts
+      mock/                   commands/{transactions,wallets,categories,settings,backup,recap,widget,dev}.ts,
+                              storage, seed, ledger, recap, snapshot, backup, ids, utils, index
+      tests/                  transactions, wallets, categories, backup-csv, recap, widget,
+                              performance, helpers
+    native-files.ts           Jembatan SAF Android + fallback browser
+    download.ts               Fallback unduhan web
+  utils/                      Helper murni: format, local-date, chart, keypad, recap, tone,
+                              transaction-display, wallet-presets
+  constants/                  icons.ts, lainnya-tiles.ts
+  dev/                        KitPage.svelte (#komponen), Toggle.svelte
 src-tauri/
   src/
     lib.rs, main.rs, commands.rs, core_state.rs, storage.rs, widget.rs, jni_bridge.rs
-    domain/                 mod, error, models, settings, history, recap, widget
-    ledger/                 mod, balance, transactions/{mod,query,validation,mutations},
-                            wallets, categories, settings, recap/{mod,date,buckets,pie}
-    backup/                 mod, parse, csv
-    tests/                  mod, support, ledger_tests, storage_tests, backup_tests,
-                            widget_tests, recap_tests
+    domain/                   mod, error, models, settings, history, recap, widget
+    ledger/                   mod, balance, transactions/{mod,query,validation,mutations},
+                              wallets, categories, settings, recap/{mod,date,buckets,pie}
+    backup/                   mod, parse, csv
+    tests/                    mod, support, ledger_tests, storage_tests, backup_tests,
+                              widget_tests, recap_tests
   gen/android/app/src/main/
-    java/com/sakku/app/     MainActivity.kt, SakkuFileBridge.kt
-      generated/            file generated Tauri (jangan diedit manual)
-      widget/               SakkuWidget.kt, WidgetEntryActivity.kt, WidgetEntryUi.kt,
-                            WidgetEntryStyle.kt, WidgetEntryModels.kt, WidgetNative.kt,
-                            WidgetPrivacy.kt, WidgetMetrics.kt, render/*
-    res/                    layout, font, values/dimens.xml, xml/appwidget info, mipmap
-docs/sakku-PRD.md           PRD fitur & skema
-docs/preview/               screenshot UI & widget untuk README
-design/DESIGN.md            token visual + status referensi desain
-design/                     referensi historis: atur, beranda, beranda-gelap, catat-transaksi,
-                            dompet, lainnya, rekap, riwayat
-public/                     ikon & manifest web
-release/                    APK rilis lokal + checksum (gitignored, dibuat ulang terpisah)
+    java/com/sakku/app/       MainActivity.kt, SakkuFileBridge.kt
+      generated/              file generated Tauri (jangan diedit manual)
+      widget/                 SakkuWidget.kt, WidgetEntryActivity.kt, WidgetEntryUi.kt,
+                              WidgetEntryStyle.kt, WidgetEntryModels.kt, WidgetNative.kt,
+                              WidgetPrivacy.kt, WidgetMetrics.kt, render/*
+    res/                      layout, font, values/dimens.xml, xml/appwidget info, mipmap
+docs/sakku-PRD.md             PRD fitur & skema
+docs/preview/                 screenshot UI & widget untuk README
+design/DESIGN.md              token visual + status referensi desain
+design/                       referensi historis: atur, beranda, beranda-gelap, catat-transaksi,
+                              dompet, lainnya, rekap, riwayat
+public/                       ikon & manifest web
+release/                      APK rilis lokal + checksum (gitignored, dibuat ulang terpisah)
 ```
 
 ## Menjalankan

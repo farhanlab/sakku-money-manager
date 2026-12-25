@@ -1,7 +1,7 @@
 # Sakku — Design Reference
 
 Dokumen ini merangkum token visual dan status aset referensi di folder `design/`.
-Implementasi kode (`src/app.css`, komponen Svelte, dan widget Kotlin) adalah sumber
+Implementasi kode (`src/app/app.css`, komponen Svelte, dan widget Kotlin) adalah sumber
 kebenaran akhir bila ada perbedaan dengan file HTML/PNG lama.
 
 ## Keputusan desain aktif

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { PrivacyMode, TransactionKind } from '../../lib/api';
-  import { formatMoney, formatSignedMoney } from '../../lib/format';
+  import type { PrivacyMode, TransactionKind } from '../../services/api';
+  import { formatMoney, formatSignedMoney } from '../../utils/format';
 
   let {
     amount,

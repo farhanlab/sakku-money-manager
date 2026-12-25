@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { KeypadKey } from '../../lib/keypad';
+  import type { KeypadKey } from '../../utils/keypad';
   import Icon from './Icon.svelte';
 
   let {
