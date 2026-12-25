@@ -1,5 +1,10 @@
 # Sakku
 
+[![Lisensi: MIT](https://img.shields.io/badge/Lisensi-MIT-FFD93D?style=flat-square&labelColor=111111)](LICENSE)
+[![Tauri 2](https://img.shields.io/badge/Tauri-2-6CB4FF?style=flat-square&labelColor=111111)](https://tauri.app)
+[![Svelte 5](https://img.shields.io/badge/Svelte-5-FF6B6B?style=flat-square&labelColor=111111)](https://svelte.dev)
+[![Android Widget 4x2](https://img.shields.io/badge/Android-Widget%204x2-6BE585?style=flat-square&labelColor=111111)](src-tauri/gen/android/app/src/main/java/com/sakku/app/widget)
+
 Catatan keuangan pribadi 100% offline untuk HP: semua data tersimpan di perangkat, tanpa akun, server, atau internet.
 
 - **UI:** Svelte 5 + TypeScript + Vite + Tailwind CSS 4 (Neo Brutalism, solid flat tanpa background grid)
@@ -17,6 +22,7 @@ Catatan keuangan pribadi 100% offline untuk HP: semua data tersimpan di perangka
 - [Widget Android](#widget-android)
 - [Tes](#tes)
 - [Dokumentasi terkait](#dokumentasi-terkait)
+- [Lisensi](#lisensi)
 
 ## Fitur inti
 
@@ -163,3 +169,7 @@ Di Windows dengan toolchain GNU, `.cargo/config.toml` menambahkan `-Wl,--exclude
 - [AGENTS.md](AGENTS.md) — aturan engineering & invariant proyek.
 
 Catatan: build rilis belum diuji di HP fisik/emulator karena tidak ada perangkat yang terhubung di lingkungan ini.
+
+## Lisensi
+
+Proyek ini dilisensikan di bawah [MIT License](LICENSE) © 2026 Muhammad Farhan Nurkhaeri.
