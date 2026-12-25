@@ -1,2 +1,3 @@
 # Semua HTML (kode referensi desain & entry Vite) tidak dihitung di statistik bahasa GitHub
 *.html linguist-detectable=false
+design/** linguist-vendored
