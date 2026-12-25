@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">"Sakku"</string>
+    <string name="main_activity_title">"Sakku"</string>
+    <string name="widget_medium_label">Sakku (4x2)</string>
+    <string name="widget_action_expense">- Pengeluaran</string>
+    <string name="widget_action_income">+ Pemasukan</string>
+</resources>

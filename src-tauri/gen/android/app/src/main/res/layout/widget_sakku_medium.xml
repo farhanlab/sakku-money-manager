@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Latar bingkai luar mengisi penuh slot widget (solid + border + hard shadow 4dp) -->
+    <ImageView
+        android:id="@+id/widget_medium_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <!-- Proporsi mengikuti slot sebenarnya: tombol 51dp (target sentuh 48dp), hero mengisi sisa -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/widget_pad_start"
+        android:paddingTop="@dimen/widget_pad_top"
+        android:paddingEnd="@dimen/widget_pad_end"
+        android:paddingBottom="@dimen/widget_pad_bottom">
+
+        <!-- Hero Total Saldo: tap untuk toggle privasi widget (bukan buka aplikasi) -->
+        <ImageView
+            android:id="@+id/widget_medium_total"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:contentDescription="Total Saldo"
+            android:focusable="true"
+            android:scaleType="fitXY" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/widget_gap" />
+
+        <!-- Tombol - Pengeluaran / + Pemasukan -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/widget_button_height"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/widget_medium_expense"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="@string/widget_action_expense"
+                android:focusable="true"
+                android:scaleType="fitXY" />
+
+            <FrameLayout
+                android:layout_width="@dimen/widget_action_gap"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/widget_medium_income"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:contentDescription="@string/widget_action_income"
+                android:focusable="true"
+                android:scaleType="fitXY" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
