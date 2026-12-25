@@ -1,0 +1,5 @@
+# Toolchain Windows GNU (msys64) mengekspor semua simbol saat membangun cdylib
+# (dibutuhkan Android) dan melampaui batas ordinal PE. Matikan ekspor otomatis
+# khusus host Windows GNU; target Android tidak terpengaruh.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=-Wl,--exclude-all-symbols"]

@@ -1,0 +1,29 @@
+[package]
+name = "sakku"
+version = "1.0.0"
+description = "Sakku - catatan keuangan pribadi 100% offline"
+authors = ["Sakku"]
+edition = "2021"
+
+[lib]
+name = "sakku_lib"
+# staticlib + cdylib diperlukan target Android; rlib untuk desktop dan test.
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "2"
+csv = "1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[dev-dependencies]
+tempfile = "3"
